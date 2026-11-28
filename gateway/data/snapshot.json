@@ -1,0 +1,1106 @@
+{
+  "schema": 1,
+  "evidence": [
+    {
+      "repository": "Daf-Yomi",
+      "commit": "22f066c92e98e98c9084d4e97e29c482e7948d36",
+      "path": "site/data/calendar.json",
+      "sha256": "5e4b06719cccf49f81697350a78e58ab436d9dda36a04545c320fcbd8eef6faa"
+    },
+    {
+      "repository": "Daf-Yomi",
+      "commit": "22f066c92e98e98c9084d4e97e29c482e7948d36",
+      "path": "site/data/catalogue.json",
+      "sha256": "1bbddfe2a75220efe03f99c153cff564fb7c88dd2309533acbd8ccbf8c1ef678"
+    },
+    {
+      "repository": "Beit-Din-Gadol",
+      "commit": "6b54f3963ce745024ebc18b12579f8d2642b159c",
+      "path": "data/questions/manifest.json",
+      "sha256": "24ea8e986d8348066e66dec858ea1a47fc0a7dfec8276c55581b71cca18d6640"
+    }
+  ],
+  "beit_manifest_generated": "2026-09-01T10:52:49+00:00",
+  "days": {
+    "2026-11-28": {
+      "id": "cycle-14-arakhin-11",
+      "label": {
+        "en": "Arakhin 11",
+        "he": "ערכין דף 11"
+      },
+      "references": [
+        "Arakhin 11a",
+        "Arakhin 11b"
+      ],
+      "published": true
+    },
+    "2026-11-29": {
+      "id": "cycle-14-arakhin-12",
+      "label": {
+        "en": "Arakhin 12",
+        "he": "ערכין דף 12"
+      },
+      "references": [
+        "Arakhin 12a",
+        "Arakhin 12b"
+      ],
+      "published": true
+    },
+    "2026-11-30": {
+      "id": "cycle-14-arakhin-13",
+      "label": {
+        "en": "Arakhin 13",
+        "he": "ערכין דף 13"
+      },
+      "references": [
+        "Arakhin 13a",
+        "Arakhin 13b"
+      ],
+      "published": true
+    },
+    "2026-12-01": {
+      "id": "cycle-14-arakhin-14",
+      "label": {
+        "en": "Arakhin 14",
+        "he": "ערכין דף 14"
+      },
+      "references": [
+        "Arakhin 14a",
+        "Arakhin 14b"
+      ],
+      "published": true
+    },
+    "2026-12-02": {
+      "id": "cycle-14-arakhin-15",
+      "label": {
+        "en": "Arakhin 15",
+        "he": "ערכין דף 15"
+      },
+      "references": [
+        "Arakhin 15a",
+        "Arakhin 15b"
+      ],
+      "published": true
+    },
+    "2026-12-03": {
+      "id": "cycle-14-arakhin-16",
+      "label": {
+        "en": "Arakhin 16",
+        "he": "ערכין דף 16"
+      },
+      "references": [
+        "Arakhin 16a",
+        "Arakhin 16b"
+      ],
+      "published": true
+    },
+    "2026-12-04": {
+      "id": "cycle-14-arakhin-17",
+      "label": {
+        "en": "Arakhin 17",
+        "he": "ערכין דף 17"
+      },
+      "references": [
+        "Arakhin 17a",
+        "Arakhin 17b"
+      ],
+      "published": true
+    },
+    "2026-12-05": {
+      "id": "cycle-14-arakhin-18",
+      "label": {
+        "en": "Arakhin 18",
+        "he": "ערכין דף 18"
+      },
+      "references": [
+        "Arakhin 18a",
+        "Arakhin 18b"
+      ],
+      "published": true
+    },
+    "2026-12-06": {
+      "id": "cycle-14-arakhin-19",
+      "label": {
+        "en": "Arakhin 19",
+        "he": "ערכין דף 19"
+      },
+      "references": [
+        "Arakhin 19a",
+        "Arakhin 19b"
+      ],
+      "published": true
+    },
+    "2026-12-07": {
+      "id": "cycle-14-arakhin-20",
+      "label": {
+        "en": "Arakhin 20",
+        "he": "ערכין דף 20"
+      },
+      "references": [
+        "Arakhin 20a",
+        "Arakhin 20b"
+      ],
+      "published": true
+    },
+    "2026-12-08": {
+      "id": "cycle-14-arakhin-21",
+      "label": {
+        "en": "Arakhin 21",
+        "he": "ערכין דף 21"
+      },
+      "references": [
+        "Arakhin 21a",
+        "Arakhin 21b"
+      ],
+      "published": true
+    },
+    "2026-12-09": {
+      "id": "cycle-14-arakhin-22",
+      "label": {
+        "en": "Arakhin 22",
+        "he": "ערכין דף 22"
+      },
+      "references": [
+        "Arakhin 22a",
+        "Arakhin 22b"
+      ],
+      "published": true
+    },
+    "2026-12-10": {
+      "id": "cycle-14-arakhin-23",
+      "label": {
+        "en": "Arakhin 23",
+        "he": "ערכין דף 23"
+      },
+      "references": [
+        "Arakhin 23a",
+        "Arakhin 23b"
+      ],
+      "published": true
+    },
+    "2026-12-11": {
+      "id": "cycle-14-arakhin-24",
+      "label": {
+        "en": "Arakhin 24",
+        "he": "ערכין דף 24"
+      },
+      "references": [
+        "Arakhin 24a",
+        "Arakhin 24b"
+      ],
+      "published": true
+    },
+    "2026-12-12": {
+      "id": "cycle-14-arakhin-25",
+      "label": {
+        "en": "Arakhin 25",
+        "he": "ערכין דף 25"
+      },
+      "references": [
+        "Arakhin 25a",
+        "Arakhin 25b"
+      ],
+      "published": true
+    },
+    "2026-12-13": {
+      "id": "cycle-14-arakhin-26",
+      "label": {
+        "en": "Arakhin 26",
+        "he": "ערכין דף 26"
+      },
+      "references": [
+        "Arakhin 26a",
+        "Arakhin 26b"
+      ],
+      "published": true
+    },
+    "2026-12-14": {
+      "id": "cycle-14-arakhin-27",
+      "label": {
+        "en": "Arakhin 27",
+        "he": "ערכין דף 27"
+      },
+      "references": [
+        "Arakhin 27a",
+        "Arakhin 27b"
+      ],
+      "published": true
+    },
+    "2026-12-15": {
+      "id": "cycle-14-arakhin-28",
+      "label": {
+        "en": "Arakhin 28",
+        "he": "ערכין דף 28"
+      },
+      "references": [
+        "Arakhin 28a",
+        "Arakhin 28b"
+      ],
+      "published": true
+    },
+    "2026-12-16": {
+      "id": "cycle-14-arakhin-29",
+      "label": {
+        "en": "Arakhin 29",
+        "he": "ערכין דף 29"
+      },
+      "references": [
+        "Arakhin 29a",
+        "Arakhin 29b"
+      ],
+      "published": true
+    },
+    "2026-12-17": {
+      "id": "cycle-14-arakhin-30",
+      "label": {
+        "en": "Arakhin 30",
+        "he": "ערכין דף 30"
+      },
+      "references": [
+        "Arakhin 30a",
+        "Arakhin 30b"
+      ],
+      "published": true
+    },
+    "2026-12-18": {
+      "id": "cycle-14-arakhin-31",
+      "label": {
+        "en": "Arakhin 31",
+        "he": "ערכין דף 31"
+      },
+      "references": [
+        "Arakhin 31a",
+        "Arakhin 31b"
+      ],
+      "published": true
+    },
+    "2026-12-19": {
+      "id": "cycle-14-arakhin-32",
+      "label": {
+        "en": "Arakhin 32",
+        "he": "ערכין דף 32"
+      },
+      "references": [
+        "Arakhin 32a",
+        "Arakhin 32b"
+      ],
+      "published": true
+    },
+    "2026-12-20": {
+      "id": "cycle-14-arakhin-33",
+      "label": {
+        "en": "Arakhin 33",
+        "he": "ערכין דף 33"
+      },
+      "references": [
+        "Arakhin 33a",
+        "Arakhin 33b"
+      ],
+      "published": true
+    },
+    "2026-12-21": {
+      "id": "cycle-14-arakhin-34",
+      "label": {
+        "en": "Arakhin 34",
+        "he": "ערכין דף 34"
+      },
+      "references": [
+        "Arakhin 34a",
+        "Arakhin 34b"
+      ],
+      "published": true
+    },
+    "2026-12-22": {
+      "id": "cycle-14-temurah-2",
+      "label": {
+        "en": "Temurah 2",
+        "he": "תמורה דף 2"
+      },
+      "references": [
+        "Temurah 2a",
+        "Temurah 2b"
+      ],
+      "published": true
+    },
+    "2026-12-23": {
+      "id": "cycle-14-temurah-3",
+      "label": {
+        "en": "Temurah 3",
+        "he": "תמורה דף 3"
+      },
+      "references": [
+        "Temurah 3a",
+        "Temurah 3b"
+      ],
+      "published": true
+    },
+    "2026-12-24": {
+      "id": "cycle-14-temurah-4",
+      "label": {
+        "en": "Temurah 4",
+        "he": "תמורה דף 4"
+      },
+      "references": [
+        "Temurah 4a",
+        "Temurah 4b"
+      ],
+      "published": true
+    },
+    "2026-12-25": {
+      "id": "cycle-14-temurah-5",
+      "label": {
+        "en": "Temurah 5",
+        "he": "תמורה דף 5"
+      },
+      "references": [
+        "Temurah 5a",
+        "Temurah 5b"
+      ],
+      "published": true
+    },
+    "2026-12-26": {
+      "id": "cycle-14-temurah-6",
+      "label": {
+        "en": "Temurah 6",
+        "he": "תמורה דף 6"
+      },
+      "references": [
+        "Temurah 6a",
+        "Temurah 6b"
+      ],
+      "published": true
+    },
+    "2026-12-27": {
+      "id": "cycle-14-temurah-7",
+      "label": {
+        "en": "Temurah 7",
+        "he": "תמורה דף 7"
+      },
+      "references": [
+        "Temurah 7a",
+        "Temurah 7b"
+      ],
+      "published": true
+    },
+    "2026-12-28": {
+      "id": "cycle-14-temurah-8",
+      "label": {
+        "en": "Temurah 8",
+        "he": "תמורה דף 8"
+      },
+      "references": [
+        "Temurah 8a",
+        "Temurah 8b"
+      ],
+      "published": true
+    },
+    "2026-12-29": {
+      "id": "cycle-14-temurah-9",
+      "label": {
+        "en": "Temurah 9",
+        "he": "תמורה דף 9"
+      },
+      "references": [
+        "Temurah 9a",
+        "Temurah 9b"
+      ],
+      "published": true
+    },
+    "2026-12-30": {
+      "id": "cycle-14-temurah-10",
+      "label": {
+        "en": "Temurah 10",
+        "he": "תמורה דף 10"
+      },
+      "references": [
+        "Temurah 10a",
+        "Temurah 10b"
+      ],
+      "published": true
+    },
+    "2026-12-31": {
+      "id": "cycle-14-temurah-11",
+      "label": {
+        "en": "Temurah 11",
+        "he": "תמורה דף 11"
+      },
+      "references": [
+        "Temurah 11a",
+        "Temurah 11b"
+      ],
+      "published": true
+    },
+    "2027-01-01": {
+      "id": "cycle-14-temurah-12",
+      "label": {
+        "en": "Temurah 12",
+        "he": "תמורה דף 12"
+      },
+      "references": [
+        "Temurah 12a",
+        "Temurah 12b"
+      ],
+      "published": true
+    },
+    "2027-01-02": {
+      "id": "cycle-14-temurah-13",
+      "label": {
+        "en": "Temurah 13",
+        "he": "תמורה דף 13"
+      },
+      "references": [
+        "Temurah 13a",
+        "Temurah 13b"
+      ],
+      "published": true
+    },
+    "2027-01-03": {
+      "id": "cycle-14-temurah-14",
+      "label": {
+        "en": "Temurah 14",
+        "he": "תמורה דף 14"
+      },
+      "references": [
+        "Temurah 14a",
+        "Temurah 14b"
+      ],
+      "published": true
+    },
+    "2027-01-04": {
+      "id": "cycle-14-temurah-15",
+      "label": {
+        "en": "Temurah 15",
+        "he": "תמורה דף 15"
+      },
+      "references": [
+        "Temurah 15a",
+        "Temurah 15b"
+      ],
+      "published": true
+    },
+    "2027-01-05": {
+      "id": "cycle-14-temurah-16",
+      "label": {
+        "en": "Temurah 16",
+        "he": "תמורה דף 16"
+      },
+      "references": [
+        "Temurah 16a",
+        "Temurah 16b"
+      ],
+      "published": true
+    },
+    "2027-01-06": {
+      "id": "cycle-14-temurah-17",
+      "label": {
+        "en": "Temurah 17",
+        "he": "תמורה דף 17"
+      },
+      "references": [
+        "Temurah 17a",
+        "Temurah 17b"
+      ],
+      "published": true
+    },
+    "2027-01-07": {
+      "id": "cycle-14-temurah-18",
+      "label": {
+        "en": "Temurah 18",
+        "he": "תמורה דף 18"
+      },
+      "references": [
+        "Temurah 18a",
+        "Temurah 18b"
+      ],
+      "published": true
+    },
+    "2027-01-08": {
+      "id": "cycle-14-temurah-19",
+      "label": {
+        "en": "Temurah 19",
+        "he": "תמורה דף 19"
+      },
+      "references": [
+        "Temurah 19a",
+        "Temurah 19b"
+      ],
+      "published": true
+    },
+    "2027-01-09": {
+      "id": "cycle-14-temurah-20",
+      "label": {
+        "en": "Temurah 20",
+        "he": "תמורה דף 20"
+      },
+      "references": [
+        "Temurah 20a",
+        "Temurah 20b"
+      ],
+      "published": true
+    },
+    "2027-01-10": {
+      "id": "cycle-14-temurah-21",
+      "label": {
+        "en": "Temurah 21",
+        "he": "תמורה דף 21"
+      },
+      "references": [
+        "Temurah 21a",
+        "Temurah 21b"
+      ],
+      "published": true
+    },
+    "2027-01-11": {
+      "id": "cycle-14-temurah-22",
+      "label": {
+        "en": "Temurah 22",
+        "he": "תמורה דף 22"
+      },
+      "references": [
+        "Temurah 22a",
+        "Temurah 22b"
+      ],
+      "published": true
+    },
+    "2027-01-12": {
+      "id": "cycle-14-temurah-23",
+      "label": {
+        "en": "Temurah 23",
+        "he": "תמורה דף 23"
+      },
+      "references": [
+        "Temurah 23a",
+        "Temurah 23b"
+      ],
+      "published": true
+    },
+    "2027-01-13": {
+      "id": "cycle-14-temurah-24",
+      "label": {
+        "en": "Temurah 24",
+        "he": "תמורה דף 24"
+      },
+      "references": [
+        "Temurah 24a",
+        "Temurah 24b"
+      ],
+      "published": true
+    },
+    "2027-01-14": {
+      "id": "cycle-14-temurah-25",
+      "label": {
+        "en": "Temurah 25",
+        "he": "תמורה דף 25"
+      },
+      "references": [
+        "Temurah 25a",
+        "Temurah 25b"
+      ],
+      "published": true
+    },
+    "2027-01-15": {
+      "id": "cycle-14-temurah-26",
+      "label": {
+        "en": "Temurah 26",
+        "he": "תמורה דף 26"
+      },
+      "references": [
+        "Temurah 26a",
+        "Temurah 26b"
+      ],
+      "published": true
+    },
+    "2027-01-16": {
+      "id": "cycle-14-temurah-27",
+      "label": {
+        "en": "Temurah 27",
+        "he": "תמורה דף 27"
+      },
+      "references": [
+        "Temurah 27a",
+        "Temurah 27b"
+      ],
+      "published": true
+    },
+    "2027-01-17": {
+      "id": "cycle-14-temurah-28",
+      "label": {
+        "en": "Temurah 28",
+        "he": "תמורה דף 28"
+      },
+      "references": [
+        "Temurah 28a",
+        "Temurah 28b"
+      ],
+      "published": true
+    },
+    "2027-01-18": {
+      "id": "cycle-14-temurah-29",
+      "label": {
+        "en": "Temurah 29",
+        "he": "תמורה דף 29"
+      },
+      "references": [
+        "Temurah 29a",
+        "Temurah 29b"
+      ],
+      "published": true
+    },
+    "2027-01-19": {
+      "id": "cycle-14-temurah-30",
+      "label": {
+        "en": "Temurah 30",
+        "he": "תמורה דף 30"
+      },
+      "references": [
+        "Temurah 30a",
+        "Temurah 30b"
+      ],
+      "published": true
+    },
+    "2027-01-20": {
+      "id": "cycle-14-temurah-31",
+      "label": {
+        "en": "Temurah 31",
+        "he": "תמורה דף 31"
+      },
+      "references": [
+        "Temurah 31a",
+        "Temurah 31b"
+      ],
+      "published": true
+    },
+    "2027-01-21": {
+      "id": "cycle-14-temurah-32",
+      "label": {
+        "en": "Temurah 32",
+        "he": "תמורה דף 32"
+      },
+      "references": [
+        "Temurah 32a",
+        "Temurah 32b"
+      ],
+      "published": true
+    },
+    "2027-01-22": {
+      "id": "cycle-14-temurah-33",
+      "label": {
+        "en": "Temurah 33",
+        "he": "תמורה דף 33"
+      },
+      "references": [
+        "Temurah 33a",
+        "Temurah 33b"
+      ],
+      "published": true
+    },
+    "2027-01-23": {
+      "id": "cycle-14-temurah-34",
+      "label": {
+        "en": "Temurah 34",
+        "he": "תמורה דף 34"
+      },
+      "references": [
+        "Temurah 34a",
+        "Temurah 34b"
+      ],
+      "published": true
+    },
+    "2027-01-24": {
+      "id": "cycle-14-keritot-2",
+      "label": {
+        "en": "Keritot 2",
+        "he": "כריתות דף 2"
+      },
+      "references": [
+        "Keritot 2a",
+        "Keritot 2b"
+      ],
+      "published": true
+    },
+    "2027-01-25": {
+      "id": "cycle-14-keritot-3",
+      "label": {
+        "en": "Keritot 3",
+        "he": "כריתות דף 3"
+      },
+      "references": [
+        "Keritot 3a",
+        "Keritot 3b"
+      ],
+      "published": true
+    },
+    "2027-01-26": {
+      "id": "cycle-14-keritot-4",
+      "label": {
+        "en": "Keritot 4",
+        "he": "כריתות דף 4"
+      },
+      "references": [
+        "Keritot 4a",
+        "Keritot 4b"
+      ],
+      "published": true
+    },
+    "2027-01-27": {
+      "id": "cycle-14-keritot-5",
+      "label": {
+        "en": "Keritot 5",
+        "he": "כריתות דף 5"
+      },
+      "references": [
+        "Keritot 5a",
+        "Keritot 5b"
+      ],
+      "published": true
+    },
+    "2027-01-28": {
+      "id": "cycle-14-keritot-6",
+      "label": {
+        "en": "Keritot 6",
+        "he": "כריתות דף 6"
+      },
+      "references": [
+        "Keritot 6a",
+        "Keritot 6b"
+      ],
+      "published": true
+    },
+    "2027-01-29": {
+      "id": "cycle-14-keritot-7",
+      "label": {
+        "en": "Keritot 7",
+        "he": "כריתות דף 7"
+      },
+      "references": [
+        "Keritot 7a",
+        "Keritot 7b"
+      ],
+      "published": true
+    },
+    "2027-01-30": {
+      "id": "cycle-14-keritot-8",
+      "label": {
+        "en": "Keritot 8",
+        "he": "כריתות דף 8"
+      },
+      "references": [
+        "Keritot 8a",
+        "Keritot 8b"
+      ],
+      "published": true
+    },
+    "2027-01-31": {
+      "id": "cycle-14-keritot-9",
+      "label": {
+        "en": "Keritot 9",
+        "he": "כריתות דף 9"
+      },
+      "references": [
+        "Keritot 9a",
+        "Keritot 9b"
+      ],
+      "published": true
+    },
+    "2027-02-01": {
+      "id": "cycle-14-keritot-10",
+      "label": {
+        "en": "Keritot 10",
+        "he": "כריתות דף 10"
+      },
+      "references": [
+        "Keritot 10a",
+        "Keritot 10b"
+      ],
+      "published": true
+    },
+    "2027-02-02": {
+      "id": "cycle-14-keritot-11",
+      "label": {
+        "en": "Keritot 11",
+        "he": "כריתות דף 11"
+      },
+      "references": [
+        "Keritot 11a",
+        "Keritot 11b"
+      ],
+      "published": true
+    },
+    "2027-02-03": {
+      "id": "cycle-14-keritot-12",
+      "label": {
+        "en": "Keritot 12",
+        "he": "כריתות דף 12"
+      },
+      "references": [
+        "Keritot 12a",
+        "Keritot 12b"
+      ],
+      "published": true
+    },
+    "2027-02-04": {
+      "id": "cycle-14-keritot-13",
+      "label": {
+        "en": "Keritot 13",
+        "he": "כריתות דף 13"
+      },
+      "references": [
+        "Keritot 13a",
+        "Keritot 13b"
+      ],
+      "published": true
+    },
+    "2027-02-05": {
+      "id": "cycle-14-keritot-14",
+      "label": {
+        "en": "Keritot 14",
+        "he": "כריתות דף 14"
+      },
+      "references": [
+        "Keritot 14a",
+        "Keritot 14b"
+      ],
+      "published": true
+    },
+    "2027-02-06": {
+      "id": "cycle-14-keritot-15",
+      "label": {
+        "en": "Keritot 15",
+        "he": "כריתות דף 15"
+      },
+      "references": [
+        "Keritot 15a",
+        "Keritot 15b"
+      ],
+      "published": true
+    },
+    "2027-02-07": {
+      "id": "cycle-14-keritot-16",
+      "label": {
+        "en": "Keritot 16",
+        "he": "כריתות דף 16"
+      },
+      "references": [
+        "Keritot 16a",
+        "Keritot 16b"
+      ],
+      "published": true
+    },
+    "2027-02-08": {
+      "id": "cycle-14-keritot-17",
+      "label": {
+        "en": "Keritot 17",
+        "he": "כריתות דף 17"
+      },
+      "references": [
+        "Keritot 17a",
+        "Keritot 17b"
+      ],
+      "published": true
+    },
+    "2027-02-09": {
+      "id": "cycle-14-keritot-18",
+      "label": {
+        "en": "Keritot 18",
+        "he": "כריתות דף 18"
+      },
+      "references": [
+        "Keritot 18a",
+        "Keritot 18b"
+      ],
+      "published": true
+    },
+    "2027-02-10": {
+      "id": "cycle-14-keritot-19",
+      "label": {
+        "en": "Keritot 19",
+        "he": "כריתות דף 19"
+      },
+      "references": [
+        "Keritot 19a",
+        "Keritot 19b"
+      ],
+      "published": true
+    },
+    "2027-02-11": {
+      "id": "cycle-14-keritot-20",
+      "label": {
+        "en": "Keritot 20",
+        "he": "כריתות דף 20"
+      },
+      "references": [
+        "Keritot 20a",
+        "Keritot 20b"
+      ],
+      "published": true
+    },
+    "2027-02-12": {
+      "id": "cycle-14-keritot-21",
+      "label": {
+        "en": "Keritot 21",
+        "he": "כריתות דף 21"
+      },
+      "references": [
+        "Keritot 21a",
+        "Keritot 21b"
+      ],
+      "published": true
+    },
+    "2027-02-13": {
+      "id": "cycle-14-keritot-22",
+      "label": {
+        "en": "Keritot 22",
+        "he": "כריתות דף 22"
+      },
+      "references": [
+        "Keritot 22a",
+        "Keritot 22b"
+      ],
+      "published": true
+    },
+    "2027-02-14": {
+      "id": "cycle-14-keritot-23",
+      "label": {
+        "en": "Keritot 23",
+        "he": "כריתות דף 23"
+      },
+      "references": [
+        "Keritot 23a",
+        "Keritot 23b"
+      ],
+      "published": true
+    },
+    "2027-02-15": {
+      "id": "cycle-14-keritot-24",
+      "label": {
+        "en": "Keritot 24",
+        "he": "כריתות דף 24"
+      },
+      "references": [
+        "Keritot 24a",
+        "Keritot 24b"
+      ],
+      "published": true
+    },
+    "2027-02-16": {
+      "id": "cycle-14-keritot-25",
+      "label": {
+        "en": "Keritot 25",
+        "he": "כריתות דף 25"
+      },
+      "references": [
+        "Keritot 25a",
+        "Keritot 25b"
+      ],
+      "published": true
+    },
+    "2027-02-17": {
+      "id": "cycle-14-keritot-26",
+      "label": {
+        "en": "Keritot 26",
+        "he": "כריתות דף 26"
+      },
+      "references": [
+        "Keritot 26a",
+        "Keritot 26b"
+      ],
+      "published": true
+    },
+    "2027-02-18": {
+      "id": "cycle-14-keritot-27",
+      "label": {
+        "en": "Keritot 27",
+        "he": "כריתות דף 27"
+      },
+      "references": [
+        "Keritot 27a",
+        "Keritot 27b"
+      ],
+      "published": true
+    },
+    "2027-02-19": {
+      "id": "cycle-14-keritot-28",
+      "label": {
+        "en": "Keritot 28",
+        "he": "כריתות דף 28"
+      },
+      "references": [
+        "Keritot 28a",
+        "Keritot 28b"
+      ],
+      "published": true
+    },
+    "2027-02-20": {
+      "id": "cycle-14-meilah-2",
+      "label": {
+        "en": "Meilah 2",
+        "he": "מעילה דף 2"
+      },
+      "references": [
+        "Meilah 2a",
+        "Meilah 2b"
+      ],
+      "published": true
+    },
+    "2027-02-21": {
+      "id": "cycle-14-meilah-3",
+      "label": {
+        "en": "Meilah 3",
+        "he": "מעילה דף 3"
+      },
+      "references": [
+        "Meilah 3a",
+        "Meilah 3b"
+      ],
+      "published": true
+    },
+    "2027-02-22": {
+      "id": "cycle-14-meilah-4",
+      "label": {
+        "en": "Meilah 4",
+        "he": "מעילה דף 4"
+      },
+      "references": [
+        "Meilah 4a",
+        "Meilah 4b"
+      ],
+      "published": true
+    },
+    "2027-02-23": {
+      "id": "cycle-14-meilah-5",
+      "label": {
+        "en": "Meilah 5",
+        "he": "מעילה דף 5"
+      },
+      "references": [
+        "Meilah 5a",
+        "Meilah 5b"
+      ],
+      "published": true
+    },
+    "2027-02-24": {
+      "id": "cycle-14-meilah-6",
+      "label": {
+        "en": "Meilah 6",
+        "he": "מעילה דף 6"
+      },
+      "references": [
+        "Meilah 6a",
+        "Meilah 6b"
+      ],
+      "published": true
+    },
+    "2027-02-25": {
+      "id": "cycle-14-meilah-7",
+      "label": {
+        "en": "Meilah 7",
+        "he": "מעילה דף 7"
+      },
+      "references": [
+        "Meilah 7a",
+        "Meilah 7b"
+      ],
+      "published": true
+    }
+  }
+}

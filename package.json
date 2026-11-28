@@ -1,0 +1,10 @@
+{
+  "name": "shekhina-ai",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/display.test.cjs && aix check agents/display",
+    "pack:display": "aix pack agents/display -o shekhina-display.aix"
+  },
+  "devDependencies": {"@yodaos-pkg/aix-cli": "0.13.0"}
+}

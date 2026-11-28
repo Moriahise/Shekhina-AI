@@ -1,0 +1,15 @@
+# Testbericht · Phase 1 · 28. November 2026
+
+| Ebene | Ausgeführte Prüfung | Ergebnis |
+|---|---|---|
+| Python | Frische virtuelle Umgebung. HTTP-Verhalten, befristete Authentifizierung, striktes Quellenprofil, Originalreferenzen, Publikationsbedingung, manipulierte IDs und Kalendervergleich. | 14 Tests bestanden |
+| JavaScript | Kartenwechsel, Sonderzeichen, nicht belegte Taste, inaktive Standardkonfiguration, verworfene verspätete Antwort und gemockter Ablauf von deutschem Transkript bis Audio-URL. | 5 Tests bestanden |
+| Herstellertool | `aix check`, `aix pack`, `aix list` mit CLI 0.13.0. | 0 Diagnosen. Paket erstellt, 11 enthaltene Einträge einschließlich Manifest und VERSION. Kein besonderes Page-JSON-Schema deklariert. |
+| Offizieller Ink-Websimulator | Mit dem generierten AIX und Ink 0.20.1 in Chromium gestartet. „Preview ready“, Karten mit Enter durchlaufen. | Die gemischte Zeile zeigte anfangs die Amudkennung „2a“ getrennt. Hebräischen Titel und lateinische Referenz in zwei Textfelder gesetzt. Danach „2a“ zusammen sichtbar. [Simulatorbild](docs/evidence/mixed-reference.png) |
+| PWA im Browser | Deutscher Befehl am festgelegten Referenztag über den lokalen HTTP-Prozess, mit gültigem und ungültigem Testcode. | „Der Tages-Daf ist Arakhin 11.“, hebräische Referenz und korrekter Leserlink. Ungültiger Code abgewiesen. |
+| Metadaten und Vertrag | Snapshot gegen gepinnte Git-Blobs neu aufgebaut und byteweise verglichen. OpenAPI gegen aktuelle Anwendung geprüft. | Identisch. 90 Kalendertage mit nachgewiesenen Dateien für Lernseite und Quellenblatt im Repository. |
+| Audioprobe | Wikimedia-Originalhash geprüft, Ogg Vorbis dekodierbar, Dauer 1,300 s. Datei im AIX und über den lokalen Audiopfad verfügbar. | SHA-256 `2419fd135867bb5a7d2aff61f724ed8b6910bddafc00475699aa70064c293038`. |
+| Öffentliche Webseiten | GET auf Beit-Din-Gadol, Lernseite Arakhin 11 und Quellenblatt. | Jeweils HTTP 200 am Prüfdatum. |
+| Physische Brille | Konto, Firmware, Start, Bedienung, deutsche Spracherkennung, HTTPS, hörbare Ausgabe, RTL und Umbruch. | Ausstehend. Webvorschau, synthetische Transkripte und ein HTTP-Test auf Loopback sind getrennte Nachweise. |
+
+Der aktuelle GitHub-Prüfstatus gehört zum jeweiligen Commit und steht unter [Actions](https://github.com/Moriahise/Shekhina-AI/actions). Die Prüfungen benötigen keine Zugangsdaten zu den Quellprojekten.

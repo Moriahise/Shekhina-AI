@@ -1,0 +1,78 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+function page() {
+  const directory = 'agents/display/';
+  const config = JSON.parse(fs.readFileSync(directory + 'app.json', 'utf8'));
+  assert.deepEqual(config.permissions, ['INTERNET','RECORD_AUDIO']);
+  const ink = fs.readFileSync(directory + config.pages[0] + '.ink', 'utf8');
+  const script = ink.match(/<script setup>([\s\S]+?)<\/script>/)[1];
+  const options = vm.runInNewContext(script.replace('export default', 'const page =') + '\npage');
+  options.setData = function (patch) { Object.assign(this.data, patch); };
+  return options;
+}
+
+test('One Enter per card, including vowels, mixed direction and wraparound', () => {
+  const screen = page();
+  const samples = ['Die Anzeige ist bereit.', 'The display is ready.', 'שָׁלוֹם עוֹלָם',
+    'תָּא שְׁמַע', 'ברכות 2a · Berakhot', 'Die Anzeige ist bereit.'];
+  for (const sample of samples) {
+    assert.equal([screen.data.sample, screen.data.tail].filter(Boolean).join(' '), sample);
+    screen.onKeyUp({ code: 'Enter' });
+  }
+});
+
+test('Other key releases leave the active card in place', () => {
+  const screen = page();
+  screen.onKeyUp({ code: 'Escape' });
+  assert.equal(screen.data.index, 0);
+});
+
+function pilot(overrides = {}) {
+  const ink = fs.readFileSync('agents/display/pages/pilot/index.ink', 'utf8');
+  const script = ink.match(/<script setup>([\s\S]+?)<\/script>/)[1]
+    .replace(/import .*?;/, '').replace('export default', 'const page =');
+  const options = vm.runInNewContext(script + '\npage', {gatewayOrigin: '', ...overrides});
+  options.setData = function(patch) { Object.assign(this.data, patch); };
+  return options;
+}
+
+test('Unconfigured device makes no microphone or network request', () => {
+  const screen = pilot();
+  screen.listen();
+  assert.equal(screen.data.busy, false);
+  assert.match(screen.data.status, /HTTPS/);
+});
+
+test('A stopped request cannot play a late audio response', async () => {
+  let deliver;
+  const screen = pilot({fetch: () => new Promise(resolve => { deliver = resolve; })});
+  screen.generation = 0;
+  const request = screen.ask('Beginne Daf Yomi', 0);
+  screen.stop();
+  deliver({ok:true, json: async () => ({answer:'late'})});
+  await request;
+  assert.equal(screen.data.status, 'Gestoppt.');
+});
+
+test('Final German transcript is scoped and returned Hebrew audio uses the fixed origin', async () => {
+  let sent;
+  const screen = pilot({gatewayOrigin:'https://example.test',
+    SpeechRecognition: class { start() {} stop() {} },
+    fetch: async (url, options) => { sent = {url, options}; return {ok:true,
+      json:async () => ({answer:'Der Tages-Daf ist Arakhin 11.', reference:'ערכין דף 11'})}; }
+  });
+  screen.token = 'fixture';
+  screen.playProbe = url => { screen.probe = url; };
+  screen.listen();
+  const recognition = screen.recognition;
+  assert.equal(recognition.lang, 'de-DE');
+  recognition.onresult({resultIndex:0, results:[{isFinal:true, 0:{transcript:'Beginne Daf Yomi'}}]});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(sent.url, 'https://example.test/v1/ask');
+  assert.deepEqual(JSON.parse(sent.options.body).allowed_sources, ['daf-yomi']);
+  assert.equal(screen.data.reference, 'ערכין דף 11');
+  assert.equal(screen.probe, 'https://example.test/audio/ohev.ogg');
+});

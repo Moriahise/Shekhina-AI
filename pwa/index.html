@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#16372c">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<title>SHEKHINA AI · Gerätetest</title>
+<style>
+[hidden] { display:none !important; }
+:root { color-scheme:light dark; font: 110%/1.5 system-ui,sans-serif; }
+body { max-width:32rem; margin:4vh auto; padding:1.2rem; } h1 { font: 2.3rem Georgia,serif; }
+label, input, button,output,a { display:block; margin:.65rem 0; } input,button { font:inherit;padding:.55rem; }
+input { box-sizing:border-box;width:100%; } button { cursor:pointer; } output { white-space:pre-line; }
+</style>
+<main><h1>SHEKHINA AI</h1><form>
+<label for="token">Testcode aus dem lokalen Gateway</label><input id="token" autocomplete="off" type="password" required>
+<label for="on">Lerndatum</label><input type="date" id="on" value="2026-11-28" required>
+<label for="question">Deutscher Testbefehl</label><input id="question" value="Beginne Daf Yomi" maxlength="160" required>
+<button>Antwort abrufen</button></form><output aria-live="polite"></output>
+<p id="ref" lang="he" dir="rtl"></p><a id="source" hidden>Zum Lernblatt</a>
+<label for="probe">Hebräische Audioprobe · אוֹהֵב</label><audio id="probe" controls preload="none" src="/audio/ohev.ogg"></audio>
+</main><script src="/app.js" defer></script></html>

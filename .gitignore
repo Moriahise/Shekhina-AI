@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+node_modules/
+*.aix
+.env
+.env.*
+!dist/shekhina-display-0.1.0.aix

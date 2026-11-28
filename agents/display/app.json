@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/pilot/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "SHEKHINA AI"
+  },
+  "permissions": [
+    "INTERNET",
+    "RECORD_AUDIO"
+  ]
+}

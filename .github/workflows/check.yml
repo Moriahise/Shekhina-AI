@@ -1,0 +1,53 @@
+name: Phase 1 verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install pinned project tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify gateway, quality gates and interface contract
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python -m tools.export_openapi --check
+      - name: Compare candidate with the previous snapshot
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] && git cat-file -e "${BASE_SHA}:gateway/data/snapshot.json" 2>/dev/null; then
+            git show "${BASE_SHA}:gateway/data/snapshot.json" > "$RUNNER_TEMP/baseline.json"
+            .venv/bin/python -m tools.review_candidate "$RUNNER_TEMP/baseline.json" gateway/data/snapshot.json
+          fi
+      - name: Verify display agent and package
+        run: |
+          npm test
+          npm run pack:display
+          ./node_modules/.bin/aix list shekhina-display.aix
+      - name: Verify exact public input revisions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import subprocess
+          from gateway.sources import PINS
+          root = Path(os.environ["RUNNER_TEMP"]) / "inputs"
+          root.mkdir()
+          for repo, sha in PINS.items():
+              dest = root / repo
+              subprocess.run(["git", "init", "-q", str(dest)], check=True)
+              subprocess.run(["git", "-C", str(dest), "remote", "add", "origin",
+                              f"https://github.com/Moriahise/{repo}.git"], check=True)
+              subprocess.run(["git", "-C", str(dest), "fetch", "--no-tags", "--filter=blob:none",
+                              "--depth=1", "origin", sha], check=True)
+          PY
+          .venv/bin/python -m tools.build_snapshot "$RUNNER_TEMP/inputs" --check
