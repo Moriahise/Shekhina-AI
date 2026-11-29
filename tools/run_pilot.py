@@ -15,7 +15,7 @@ def main():
     session = PilotSession()
     print("SHEKHINA AI · http://127.0.0.1:8000")
     print("Testcode (15 Minuten, nur für diesen Prozess):", session.token)
-    uvicorn.run(create_app(json.loads(TARGET.read_text()), session=session),
+    uvicorn.run(create_app(json.loads(TARGET.read_text(encoding="utf-8")), session=session),
                 host="127.0.0.1", port=8000, access_log=False)
 
 

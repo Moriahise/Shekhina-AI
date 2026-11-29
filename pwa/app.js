@@ -73,3 +73,32 @@ commentaryForm.addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+
+document.getElementById('pair-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const token = document.getElementById('token');
+  const code = document.getElementById('pair-code');
+  const status = document.getElementById('pair-status');
+  const button = event.currentTarget.querySelector('button');
+  if (!token.value) {
+    status.textContent = 'Gib oben den Testcode aus PowerShell ein.';
+    token.focus();
+    return;
+  }
+  button.disabled = true;
+  try {
+    const response = await fetch('/v1/pair/approve', {
+      method: 'POST', cache: 'no-store', redirect: 'error',
+      headers: {'Content-Type':'application/json', Authorization:'Bearer ' + token.value},
+      body: JSON.stringify({code: code.value})
+    });
+    if (!response.ok) {
+      const errors = {401:'Testcode aus PowerShell prüfen. Er gilt 15 Minuten.',
+        404:'Ziffern prüfen. Der Brillencode gilt drei Minuten.'};
+      throw Error(errors[response.status] || 'Freigabe fehlgeschlagen.');
+    }
+    code.value = '';
+    status.textContent = 'Freigegeben. Auf der Brille „Kopplung prüfen“ anklicken.';
+  } catch (error) { status.textContent = error.message; }
+  finally { button.disabled = false; }
+});

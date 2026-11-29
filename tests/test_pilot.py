@@ -48,3 +48,27 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
                               ({"url":"https://example.org"},422), ({"on":"2001-01-01"},404)]:
             response = await self.client.post("/v1/ask", headers=self.headers, json=self.body | patch)
             self.assertEqual(response.status_code, status)
+
+    async def test_pairing_approval_scope_and_expiry(self):
+        start = await self.client.post("/v1/pair/start")
+        self.assertEqual(start.headers["cache-control"], "no-store")
+        ticket = start.json()
+        self.assertRegex(ticket["code"], r"^[0-9]{6}$")
+        device = {"Authorization": "Bearer " + ticket["device_key"]}
+        code = {"code": ticket["code"]}
+        async def post(path, headers, body=None):
+            result = await self.client.post(path, headers=headers, json=body)
+            return result.status_code
+        self.assertEqual(await post("/v1/pair/check", device), 409)
+        self.assertEqual(await post("/v1/ask", device, self.body), 401)
+        self.assertEqual(await post("/v1/pair/approve", device, code), 401)
+        self.assertEqual(await post("/v1/pair/approve", self.headers, code), 204)
+        self.assertEqual(await post("/v1/pair/approve", self.headers, code), 404)
+        self.assertEqual(await post("/v1/pair/check", device), 204)
+        self.assertEqual(await post("/v1/ask", device, self.body), 200)
+        self.assertEqual(await post("/v1/pair/approve", device, code), 401)
+        other = (await self.client.post("/v1/pair/start")).json()
+        self.now = 181
+        self.assertEqual(await post("/v1/pair/approve", self.headers, {"code":other["code"]}), 404)
+        self.now = 901
+        self.assertEqual(await post("/v1/ask", device, self.body), 401)

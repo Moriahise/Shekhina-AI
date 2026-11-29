@@ -98,3 +98,34 @@ test('Final German transcript is scoped and returned Hebrew audio uses the fixed
   assert.equal(screen.data.reference, 'ערכין דף 11');
   assert.equal(screen.probe, 'https://example.test/audio/ohev.ogg');
 });
+
+test('Temple-only pairing, pending approval, audio, stop and speech', async () => {
+  const replies = [
+    {ok:true, json:async () => ({code:'001234', device_key:'device-test'})},
+    {ok:false, status:409},
+    {ok:true, status:204}
+  ];
+  const screen = pilot({gatewayOrigin:'https://example.test',
+    fetch:async () => replies.shift(), SpeechRecognition: class { start() {} abort() {} }});
+  const press = code => screen.onKeyUp({code});
+  await press('Enter');
+  assert.equal(screen.data.pairCode, '001234');
+  assert.equal(screen.data.action, 'Kopplung prüfen');
+  await press('Enter');
+  assert.match(screen.data.status, /PC freigeben/);
+  await press('Enter');
+  assert.equal(screen.data.action, 'Sprechen');
+  await press('Enter');
+  assert.equal(screen.data.busy, true);
+  press('ArrowDown');
+  assert.equal(screen.data.action, 'Audioprobe');
+  press('ArrowDown');
+  await press('Enter');
+  assert.equal(screen.data.status, 'Gestoppt.');
+  screen.playProbe = src => { screen.src = src; };
+  press('ArrowUp');
+  await press('Enter');
+  assert.equal(screen.src, '/assets/ohev.ogg');
+  screen.onHide();
+  assert.equal(screen.token, '');
+});

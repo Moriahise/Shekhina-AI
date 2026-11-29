@@ -130,6 +130,76 @@
         }
       }
     },
+    "/v1/pair/start": {
+      "post": {
+        "summary": "Start",
+        "operationId": "start_v1_pair_start_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairTicket"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/pair/approve": {
+      "post": {
+        "summary": "Approve",
+        "operationId": "approve_v1_pair_approve_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/pair/check": {
+      "post": {
+        "summary": "Check",
+        "operationId": "check_v1_pair_check_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/v1/ask": {
       "post": {
         "summary": "Ask",
@@ -396,6 +466,39 @@
           "he"
         ],
         "title": "Label"
+      },
+      "PairCode": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "PairCode"
+      },
+      "PairTicket": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{6}$",
+            "title": "Code"
+          },
+          "device_key": {
+            "type": "string",
+            "title": "Device Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "device_key"
+        ],
+        "title": "PairTicket"
       },
       "Passage": {
         "properties": {

@@ -18,6 +18,10 @@ input { box-sizing:border-box;width:100%; } button { cursor:pointer; } output { 
 <button>Antwort abrufen</button></form><output aria-live="polite"></output>
 <p id="ref" lang="he" dir="rtl"></p><a id="source" hidden>Zum Lernblatt</a>
 <label for="probe">Hebräische Audioprobe · אוֹהֵב</label><audio id="probe" controls preload="none" src="/audio/ohev.ogg"></audio>
+<section aria-labelledby="pair-title"><h2 id="pair-title">Brille koppeln</h2>
+<form id="pair-form"><label for="pair-code">Sechs Ziffern von deiner Brille</label>
+<input id="pair-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+<button>Brille freigeben</button></form><output id="pair-status" aria-live="polite"></output></section>
 <section aria-labelledby="by-title"><h2 id="by-title">Ben Yehoyada auf Arakhin</h2>
 <form id="by-form"><label for="by-ref">Daf und Amud</label>
 <input id="by-ref" value="Arakhin 6a" maxlength="80" required>
