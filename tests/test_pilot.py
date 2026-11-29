@@ -32,6 +32,15 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
         probe = await self.client.get("/audio/ohev.ogg")
         self.assertEqual(sha256(probe.content).hexdigest(), "2419fd135867bb5a7d2aff61f724ed8b6910bddafc00475699aa70064c293038")
 
+    async def test_spoken_forms_select_only_the_daily_daf(self):
+        for phrase in ("Heute lernen.", "  HEUTE   lernen! ", "Beginne Daf Jomi?"):
+            response = await self.client.post("/v1/ask", headers=self.headers, json=self.body | {"question": phrase})
+            self.assertEqual(response.status_code, 200, phrase)
+            self.assertIn("Arakhin 11", response.json()["answer"])
+        for phrase in ("Heute nicht lernen", "Was soll ich heute lernen?", "beginne"):
+            response = await self.client.post("/v1/ask", headers=self.headers, json=self.body | {"question": phrase})
+            self.assertEqual(response.status_code, 422, phrase)
+
     async def test_auth_required_and_expires(self):
         for headers in ({}, {"Authorization":"Bearer incorrect"}):
             self.assertEqual((await self.client.post("/v1/ask", headers=headers, json=self.body)).status_code, 401)

@@ -9,6 +9,10 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 
+# Spoken forms for the single supported study action.
+DAF_COMMANDS = {"beginne daf yomi", "beginne daf jomi", "heute lernen"}
+
+
 class PilotSession:
     def __init__(self, clock=monotonic):
         self.clock = clock
@@ -104,8 +108,8 @@ def add_pilot(app, lookup, session):
 
     @app.post("/v1/ask", response_model=Answer, dependencies=[Depends(authorize)])
     def ask(body: Question):
-        command = body.question.strip().casefold().rstrip(".?!").strip()
-        if command != "beginne daf yomi":
+        command = " ".join(body.question.casefold().strip().rstrip(".?!").split())
+        if command not in DAF_COMMANDS:
             raise HTTPException(422, "unknown_pilot_command")
         day = lookup(body.on)
         if not day.study_url:
