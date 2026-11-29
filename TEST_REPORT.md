@@ -64,3 +64,5 @@ Der Nutzer bestätigte beim Beit-Din-Gadol-Test den Status „Prüfung ausstehen
 ## Vom Tages-Daf zum Amud
 
 Im Chromium-Test mit lokalem Gateway und festem Kalenderdatum 29.11.2026 funktionierte der öffentliche Abruf über „Zum heutigen Daf“ ohne Testcode. Arakhin 12a und 12b führten zur Editionsmeldung für einen leeren Amud. Aus der authentifizierten Antwort für den 28.11. führten die beiden Schaltflächen zu drei bzw. vier Abschnitten auf 11a bzw. 11b. Beim Wechsel zu Meilah 7 verschwanden die vorherigen Texte und Verweise. Die manuelle Suche nach Arakhin 6a war weiterhin möglich.
+
+Am PC bestätigte der Nutzer den leeren Amud 12b, die drei Abschnitte zu Arakhin 11a, die vier zu 11b und das Ausblenden der vorherigen Abschnitte beim Wechsel zu Meilah 7. Der gepinnte Ben-Jehojada-Baum enthält zwei hebräische Meilah-Dateien mit dem Grundtext des Traktats. Ein als Ben Yehoyada auf Meilah ausgewiesener Senlake-Export wurde dort nicht gefunden. Der öffentliche Lernblattlink zu Meilah 7 führt zum Shiur „Meilah 7 — A stolen answer“.
