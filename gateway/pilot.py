@@ -10,7 +10,15 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 # Spoken forms for the single supported study action.
-DAF_COMMANDS = {"beginne daf yomi", "beginne daf jomi", "heute lernen"}
+DAF_COMMANDS = {
+    "heute lernen",
+    "beginne daf yomi",
+    "beginne daf jomi",
+    # German dictation on the glasses can render the study name this way.
+    "beginne da filme",
+    "beginne da filme jömli",
+    "beginne da filme (jömli)",
+}
 
 
 class PilotSession:

@@ -41,6 +41,21 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
             response = await self.client.post("/v1/ask", headers=self.headers, json=self.body | {"question": phrase})
             self.assertEqual(response.status_code, 422, phrase)
 
+    async def test_glasses_dictation_matches_the_daily_daf(self):
+        async def ask(phrase):
+            return await self.client.post("/v1/ask", headers=self.headers,
+                                          json=self.body | {"question": phrase, "on": "2026-11-29"})
+
+        expected = await ask("Heute lernen")
+        self.assertEqual(expected.status_code, 200)
+        self.assertIn("Arakhin 12", expected.json()["answer"])
+        for phrase in ("Beginne da Filme.", "Beginne da filme (jömli)", "Beginne da filme jömli"):
+            response = await ask(phrase)
+            self.assertEqual(response.status_code, 200, phrase)
+            self.assertEqual(response.json(), expected.json())
+        for phrase in ("Filme", "Beginne da", "Beginne da Filme zu zeigen"):
+            self.assertEqual((await ask(phrase)).status_code, 422, phrase)
+
     async def test_auth_required_and_expires(self):
         for headers in ({}, {"Authorization":"Bearer incorrect"}):
             self.assertEqual((await self.client.post("/v1/ask", headers=headers, json=self.body)).status_code, 401)
