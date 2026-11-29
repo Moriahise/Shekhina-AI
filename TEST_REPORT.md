@@ -36,3 +36,7 @@ Der Nutzer konnte das fokussierte Testcode-Feld und die drei Schaltflächen im b
 21 Python- und 7 JavaScript-Tests bestanden. Der AIX-Check meldete null Diagnosen. In der Ink-Weblaufzeit 0.20.1 in Chromium zeigten die gerenderten Bilder alle vier Aktionen, die Rückwärtsnavigation und die Meldung „Gestoppt.“ nach Enter. Ein zweiter Durchlauf verband dieselbe Laufzeit und das PC-Formular über abgefangene Browseranfragen mit dem lokalen FastAPI-Testserver. Der sechsstellige Code erschien auf der Brillenansicht. Nach der Freigabe im PC-Browser wechselte die Ansicht zu „Sprechen“ und „Mit dem PC gekoppelt.“. Die neue Bedienung sowie die deutsche Spracheingabe über den Tunnel sind am physischen Gerät zu prüfen.
 
 Die physische Brille erreichte mit der Bügelsteuerung „Sprechen“. Nach der PC-Freigabe und dem Sprachversuch meldete sie „Befehl nicht erkannt“. Der erkannte Wortlaut ist unbekannt. Der aktualisierte Gateway-Kandidat akzeptiert auch „Heute lernen“ und die Schreibweise „Beginne Daf Jomi“. Der HTTP-Test prüft die Antwort für alle Varianten und die Abweisung anderer Sätze. Eine erfolgreiche Sprachantwort auf der Brille ist noch offen.
+
+### Sprachabruf auf der physischen Brille
+
+Am 29.11.2026 bestätigte der Nutzer nach dem Gateway-Update den Sprachbefehl „Heute lernen“. Die Brille zeigte als Tages-Daf **Arakhin 12** an und spielte die separate hebräische Aufnahme **אוֹהֵב (ohév)** hörbar ab.
