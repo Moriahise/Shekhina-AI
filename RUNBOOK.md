@@ -64,3 +64,11 @@ Für CI und Offlinevergleich genügt eine Arbeitskopie von Moriahise/Ben-Jehojad
 .venv/bin/python -m tools.verify_arakhin ../Ben-Jehojada
 .venv/bin/python -m tools.verify_arakhin ../Ben-Jehojada --sefaria
 ```
+
+## Portabler Leser für Beit Din Gadol
+
+Der Leser unter `/beit-din.html` lädt den öffentlichen Index beim ersten Nachschlagen und anschließend die Datei für die angegebene Kennung. Für den Windows-PC lässt sich aus dem festgelegten Git-Stand eine einzelne HTML-Datei mit den Metadaten erzeugen. Die Suche in dieser Datei läuft offline. Zum Öffnen der Quellenlinks ist ein Internetzugang nötig.
+
+```sh
+python -m tools.build_beit_reader ../Beit-Din-Gadol Beit-Din-Gadol.html
+```

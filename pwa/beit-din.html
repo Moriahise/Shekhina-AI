@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beit Din Gadol · SHEKHINA AI</title>
+<style>
+:root { color-scheme:light dark; font:110%/1.5 system-ui,sans-serif; }
+body { max-width:38rem; margin:4vh auto; padding:1.2rem; }
+h1 { font:2.3rem Georgia,serif; }
+label,output {display:block; margin:.8rem 0;}
+input,button {font:inherit; padding:.5rem; max-width:100%; box-sizing:border-box;}
+dt {font-weight:600;} dd {margin:0 0 .7rem; overflow-wrap:anywhere;}
+a {display:inline-block; margin-right:1rem;}
+</style>
+<main>
+<h1>Beit Din Gadol</h1>
+<form><label for="id">Fragenkennung</label>
+<input id="id" value="ye-2009121811237500" required maxlength="180" spellcheck="false">
+<button>Fundstelle öffnen</button></form>
+<output id="status" aria-live="polite"></output>
+<section id="result" hidden>
+<h2 id="title" dir="auto"></h2>
+<dl><dt>Kennung</dt><dd id="qid"></dd>
+<dt>Quelle laut Sammlung</dt><dd id="origin"></dd>
+<dt>Redaktioneller Status</dt><dd id="review"></dd></dl>
+<a id="original" hidden>Zur angegebenen Quelle</a>
+<a id="record">Datendatei in der Sammlung</a>
+</section></main>
+<script id="offline" type="application/octet-stream"></script>
+<script>
+'use strict';
+const revision = '6b54f3963ce745024ebc18b12579f8d2642b159c';
+const root = 'https://raw.githubusercontent.com/Moriahise/Beit-Din-Gadol/' + revision + '/data/questions/';
+const el = id => document.getElementById(id);
+let index;
+let lastChunk;
+let offlineRows;
+
+async function load(path) {
+  const response = await fetch(root + path, {credentials:'omit', referrerPolicy:'no-referrer'});
+  if (!response.ok) throw Error('Quelldatei konnte nicht geladen werden.');
+  return response.json();
+}
+
+async function loadIndex() {
+  const manifest = await load('manifest.json');
+  if (manifest.schema !== 2 || !Array.isArray(manifest.index_files) ||
+      !Number.isSafeInteger(manifest.chunks)) throw Error('Unbekanntes Manifest.');
+  const routes = new Map();
+  for (const file of manifest.index_files) {
+    if (!/^index[\w-]*\.json$/.test(file)) throw Error('Ungültige Indexdatei.');
+    const part = await load(file);
+    if (part.schema !== 2 || !Array.isArray(part.entries) || part.entries.length !== part.count)
+      throw Error('Unvollständiger Index.');
+    for (const row of part.entries) {
+      if (typeof row.id !== 'string' || routes.has(row.id) ||
+          !Number.isInteger(row.ch) || row.ch < 1 || row.ch > manifest.chunks)
+        throw Error('Mehrdeutiger oder ungültiger Indexeintrag.');
+      routes.set(row.id, row.ch);
+    }
+  }
+  if (routes.size !== manifest.total) throw Error('Unvollständiger Gesamtindex.');
+  return routes;
+}
+
+async function resolve(id) {
+  const payload = el('offline').textContent.trim();
+  if (payload) {
+    if (!offlineRows) {
+      const compressed = Uint8Array.from(atob(payload), char => char.charCodeAt(0));
+      const data = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+      offlineRows = new Map(await new Response(data).json());
+    }
+    const hit = offlineRows.get(id);
+    if (!hit) throw Error('Diese Kennung fehlt im geprüften Quellenstand.');
+    const [chunk, title, source, review, url] = hit;
+    return {row:{id, title_he:title, source, needs_review:review, url},
+      path:'chunks/qa_' + String(chunk).padStart(4, '0') + '.json'};
+  }
+  if (!index) index = await loadIndex();
+  const number = index.get(id);
+  if (number === undefined) throw Error('Diese Kennung fehlt im geprüften Quellenstand.');
+  const path = 'chunks/qa_' + String(number).padStart(4, '0') + '.json';
+  if (!lastChunk || lastChunk.chunk !== number) {
+    const chunk = await load(path);
+    if (chunk.schema !== 2 || chunk.chunk !== number || !Array.isArray(chunk.questions) ||
+        chunk.questions.length !== chunk.count) throw Error('Datendatei passt nicht zum Index.');
+    lastChunk = chunk;
+  }
+  const matches = lastChunk.questions.filter(row => row.id === id);
+  if (matches.length !== 1) throw Error('Kennung in der Datendatei nicht eindeutig belegt.');
+  return {row:matches[0], path};
+}
+
+document.querySelector('form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const field = el('id');
+  const id = field.value.trim();
+  if (field.disabled) return;
+  const button = event.currentTarget.querySelector('button');
+  field.disabled = button.disabled = true;
+  el('result').hidden = true;
+  el('status').textContent = index ? 'Fundstelle wird geprüft …' : 'Quellenindex wird geladen …';
+  try {
+    const {row, path} = await resolve(id);
+    el('title').textContent = row.title_he || row.title_en || row.title || 'Fundstelle';
+    el('qid').textContent = row.id;
+    el('origin').textContent = row.source || 'Keine Herkunft angegeben';
+    el('review').textContent = row.needs_review === true ? 'Prüfung ausstehend' : 'Freigabe nicht belegt';
+    const original = el('original');
+    original.hidden = true;
+    original.removeAttribute('href');
+    if (typeof row.url === 'string' && /^https?:\/\//i.test(row.url)) {
+      original.href = row.url;
+      original.hidden = false;
+    }
+    el('record').href = 'https://github.com/Moriahise/Beit-Din-Gadol/blob/' + revision + '/data/questions/' + path;
+    el('result').hidden = false;
+    el('status').textContent = 'Fundstelle gefunden.';
+  } catch (error) {
+    el('status').textContent = error instanceof TypeError ? 'Netzverbindung prüfen und erneut versuchen.' : error.message;
+  } finally {
+    field.disabled = button.disabled = false;
+  }
+});
+</script></html>

@@ -50,3 +50,11 @@ Auf der Brille gelang „Beginne Daf Yomi“ nach der ersten Korrektur nur geleg
 Weitere vom Gerät gemeldete Transkripte waren „Beginne darf jomi“, „Beginne das Film“, „Beginne das Jummy“, „Beginne Gafjomi“ und „Beginne darf yummy“. Im lokalen Gateway-Test riefen alle fünf denselben Daf wie „Heute lernen“ ab. „Beginne das Filmprojekt“ und „Beginne das Filmen“ wurden abgewiesen. Die Erkennung dieser Varianten beim nächsten Versuch auf der Brille ist offen.
 
 Der Nutzer meldete bei weiteren Versuchen sieben Transkripte mit „Beginne“ oder „Beginner“. Alle sieben lösten in der lokalen Schnittstellenprüfung dieselbe zweisprachige Tages-Daf-Antwort wie „Heute lernen“ aus. Die Prüfung schließt „Beginne den Film“ und längere Filmsätze als Gegenbeispiele ein. Die Trefferquote beim Sprechen auf der Brille ist weiterhin offen.
+
+Der Nutzer bestätigte im lokalen Arakhin-Leser den Quellenlink zu 6a und die Meldung für die unbelegte Seite 12a. Beim Wechsel verschwand der vorherige Kommentar.
+
+## Beit Din Gadol · 29.11.2026
+
+63.051 eindeutige Kennungen wurden am festgelegten Commit mit allen 239 Datendateien abgeglichen. Jede Indexzuordnung stimmte mit genau einem Datensatz überein. Die portable Ausgabe enthält Titel, Herkunft, Kennung, Prüfmerkmal, Chunknummer und Original-URL. Aus einem fehlenden oder negativen Prüfmerkmal wird keine inhaltliche Freigabe abgeleitet.
+
+Der Browsertest des Online-Lesers verwendete lokal bereitgestellte Originaldateien. Die Beispielkennung aus Chunk 1 zeigte den hebräischen Titel, das Prüfmerkmal und beide Quellenlinks. Bei unbekannter Kennung verschwand der vorherige Treffer. Für die portable HTML-Datei wurde der Netzwerkzugriff deaktiviert und je eine Kennung aus dem ersten und letzten Chunk geprüft.
