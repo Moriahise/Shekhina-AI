@@ -38,8 +38,8 @@
 | Fall | Bestehensnachweis | Am Gerät |
 |---|---|---|
 | Aktivierung und Navigation | Agent öffnet, alle Karten erreichbar, Wiederholung und Ende bedienbar | Offen |
-| Schrift und gemischte Zeile | HE/ARC in Leserichtung, Niqqud richtig zugeordnet, 2a vollständig, Umbruch beurteilt | Offen |
-| Deutscher Befehl | Deutscher Satz tatsächlich gesprochen und korrekt zugeordnet | Offen |
+| Schrift und gemischte Zeile | HE/ARC in Leserichtung, Niqqud richtig zugeordnet, 2a vollständig, Umbruch beurteilt | Hebräisch und Aramäisch mit Niqqud sowie die gemischte Referenz mit „2a“ als lesbar bestätigt. |
+| Deutscher Befehl | Deutscher Satz tatsächlich gesprochen und korrekt zugeordnet | „Heute lernen“ lieferte Arakhin 12 auf Deutsch und Hebräisch. „Beginne Daf Yomi“ gelingt gelegentlich. Weitere Erkennungsarbeit bei erneutem Bedarf. |
 | Transport und Authentifizierung | Gültiger Code liefert Antwort, abgelaufener Code wird abgewiesen | Offen |
 | Audio | Lokale und über HTTPS geladene Probe vollständig hörbar | Offen |
 | Unterbrechung | Stop beendet Verarbeitung, neuer Versuch nach Netzverlust möglich | Offen |
