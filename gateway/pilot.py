@@ -11,9 +11,13 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# Compare the whole dictated study name after joining syllables. German ASR
-# varies the leading consonant, vowel, doubled m and final i/y in "Yomi".
-DAF_YOMI_SOUND = re.compile(r"(?:da|daf|darf|das|gaf)?(?:f?[jy][oöu]m{1,2}l?[iy]|filmi)")
+# Match the complete name. Joining syllables also handles merged words such as
+# "Gafjomi". Short German words such as "Film" need a specific command context.
+DAF_YOMI_SOUND = re.compile(
+    r"(?:da|daf|darf|das|der|gaf)?"
+    r"(?:f?[jy][oöu]m{1,2}l?[iye]|[fv]i[aeoö]r?m[iye]|filmi)"
+)
+FILM_TRANSCRIPTS = {"dafilme", "dafilmejömli", "dasfilm", "derfilm"}
 
 
 def is_daily_daf_request(question):
@@ -22,10 +26,11 @@ def is_daily_daf_request(question):
         return True
 
     compact = "".join(words)
-    if compact in {"beginnedafilme", "beginnedafilmejömli", "beginnedasfilm"}:
-        return True
-    name = compact.removeprefix("beginne")
-    return DAF_YOMI_SOUND.fullmatch(name) is not None
+    if compact.startswith(("beginner", "beginne")):
+        compact = re.sub(r"^beginner?", "", compact, count=1)
+        if compact in FILM_TRANSCRIPTS:
+            return True
+    return DAF_YOMI_SOUND.fullmatch(compact) is not None
 
 
 class PilotSession:
