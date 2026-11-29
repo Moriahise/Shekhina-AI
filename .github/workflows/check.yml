@@ -51,3 +51,4 @@ jobs:
                               "--depth=1", "origin", sha], check=True)
           PY
           .venv/bin/python -m tools.build_snapshot "$RUNNER_TEMP/inputs" --check
+          .venv/bin/python -m tools.verify_arakhin "$RUNNER_TEMP/inputs/Ben-Jehojada"

@@ -12,3 +12,7 @@
 | 06 | Halakha als belegtes Lernen | Quellenaussage, Erläuterung und Anwendung trennen. Keine automatische Erteilung eines persönlichen Psak. Chavruta-Fragen erkennbar als Lernfragen kennzeichnen. |
 | 07 | Sprach- und Suchanbieter austauschbar | PostgreSQL/pgvector als späteres Ziel. Externe TTS, einschließlich Azure Speech als Option aus dem Masterplan, erst nach Sprachtest, Datenflussprüfung und Kostenfreigabe. |
 | 08 | Verbesserungen über getestete Kandidaten | Fehler werden zu reproduzierbaren Fällen. Automatisierung kann Vorschläge vergleichen. Freigabe, Zusammenführung und Rücknahme bleiben nachvollziehbare Entscheidungen. |
+
+## 09 · 29.11.2026 · Offline-Original für Arakhin
+
+Die vollständige TXT-Datei dieser hebräischen Ausgabe wird als überprüfte, bytegleiche Kopie gebündelt. Dadurch ist die direkte Lesefunktion offline auf dem lokalen Gateway reproduzierbar. CI vergleicht mit dem ursprünglichen Git-Objekt. Die Ausgabe ist bei Sefaria als „Public Domain“ ausgewiesen. Jede weitere Ausgabe benötigt ihre eigene Entscheidung. Ein markierter leerer Amud ist eine erfolgreiche Bestandsauskunft; außerhalb des Exports gibt es keinen belegbaren Befund.

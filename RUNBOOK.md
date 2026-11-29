@@ -55,3 +55,12 @@ Zur Rücknahme den letzten bestätigten Commit in einer separaten Arbeitskopie a
 | 422 | Testbefehl, ISO-Datum und genau ein erlaubtes Profil `daf-yomi` prüfen. |
 | Anzeige klappt, Netztest fehlt | Feste HTTPS-Origin, richtige Pilotinstanz und Erreichbarkeit von der Brille prüfen. |
 | Sprache/Audio auf Firmware nicht verfügbar | Teilbefund erfassen, PWA und danach CXR-L als Fallback prüfen. |
+
+## Arakhin-Ausgabe verifizieren
+
+Für CI und Offlinevergleich genügt eine Arbeitskopie von Moriahise/Ben-Jehojada mit der in `gateway/sources.py` angegebenen Revision. Der optionale Schalter ruft die konkrete Sefaria-Ausgabe über HTTPS ab. Unterschiede beenden die Prüfung mit Fehler. Weder der lokale Datenstand noch das Quellrepository werden dabei verändert.
+
+```sh
+.venv/bin/python -m tools.verify_arakhin ../Ben-Jehojada
+.venv/bin/python -m tools.verify_arakhin ../Ben-Jehojada --sefaria
+```

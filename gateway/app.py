@@ -8,9 +8,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from .ben_yehoyada import add_commentary
 from .pilot import add_pilot
 
-from .sources import PUBLIC_DAF
+from .sources import ARAKHIN_PATH, ARAKHIN_SHA256, BEN, PINS, PUBLIC_DAF
 
 
 class Label(BaseModel):
@@ -47,7 +48,7 @@ def jerusalem_day():
 
 
 def create_app(snapshot, today=jerusalem_day, session=None):
-    app = FastAPI(title="SHEKHINA AI", version="0.1.0", docs_url=None, redoc_url=None)
+    app = FastAPI(title="SHEKHINA AI", version="0.2.0", docs_url=None, redoc_url=None)
     days = snapshot["days"]
     evidence = snapshot["evidence"]
     calendar_revision = next(s["commit"] for s in evidence if s["path"] == "site/data/calendar.json")
@@ -58,7 +59,7 @@ def create_app(snapshot, today=jerusalem_day, session=None):
 
     @app.get("/v1/sources", response_model=list[Source])
     def sources():
-        return evidence
+        return [*evidence, Source(repository=BEN, commit=PINS[BEN], path=ARAKHIN_PATH, sha256=ARAKHIN_SHA256)]
 
     @app.get("/v1/dafyomi/today", response_model=Daf, responses={404: {"description": "Day outside snapshot"}})
     def daf(on: date | None = None):
@@ -70,6 +71,7 @@ def create_app(snapshot, today=jerusalem_day, session=None):
         return Daf(date=day, **row, study_url=base, sheet_url=base + "sources/" if base else None,
                    revision=calendar_revision)
 
+    add_commentary(app)
     add_pilot(app, daf, session)
     root = Path(__file__).resolve().parents[1]
     app.mount("/audio", StaticFiles(directory=root / "agents/display/assets"), name="audio")

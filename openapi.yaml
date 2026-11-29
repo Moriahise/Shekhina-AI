@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SHEKHINA AI",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "paths": {
     "/v1/health": {
@@ -95,6 +95,41 @@
         }
       }
     },
+    "/v1/ben-yehoyada/{ref}": {
+      "get": {
+        "summary": "Commentary",
+        "operationId": "commentary_v1_ben_yehoyada__ref__get",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ref"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Commentary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reference outside the available edition"
+          },
+          "422": {
+            "description": "Expected a tractate and an explicit amud"
+          }
+        }
+      }
+    },
     "/v1/ask": {
       "post": {
         "summary": "Ask",
@@ -174,6 +209,72 @@
           "audio_probe"
         ],
         "title": "Answer"
+      },
+      "Commentary": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "title": "Ref"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "present",
+              "empty_in_edition"
+            ],
+            "title": "Status"
+          },
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "language": {
+            "type": "string",
+            "const": "he",
+            "title": "Language"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "file_sha256": {
+            "type": "string",
+            "title": "File Sha256"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "license_source": {
+            "type": "string",
+            "title": "License Source"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "passages": {
+            "items": {
+              "$ref": "#/components/schemas/Passage"
+            },
+            "type": "array",
+            "title": "Passages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ref",
+          "status",
+          "edition",
+          "language",
+          "revision",
+          "file_sha256",
+          "license",
+          "license_source",
+          "source_url",
+          "passages"
+        ],
+        "title": "Commentary"
       },
       "Daf": {
         "properties": {
@@ -295,6 +396,54 @@
           "he"
         ],
         "title": "Label"
+      },
+      "Passage": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "byte_start": {
+            "type": "integer",
+            "title": "Byte Start"
+          },
+          "byte_end": {
+            "type": "integer",
+            "title": "Byte End"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          },
+          "original_text": {
+            "type": "string",
+            "title": "Original Text"
+          },
+          "display_text": {
+            "type": "string",
+            "title": "Display Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "line",
+          "byte_start",
+          "byte_end",
+          "sha256",
+          "source_url",
+          "original_text",
+          "display_text"
+        ],
+        "title": "Passage"
       },
       "Question": {
         "properties": {

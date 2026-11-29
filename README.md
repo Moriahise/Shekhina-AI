@@ -17,6 +17,10 @@ SHEKHINA AI soll eine deutsch gesprochene Lernfrage innerhalb der gewählten Que
 | [Geprüftes AIX-Paket](dist/shekhina-display-0.1.0.aix) | Paket aus dem protokollierten Simulatorlauf |
 | [Display-Agent](agents/display) | In Rokid AIUI Studio importierbarer Projektordner |
 
+## Ben Yehoyada auf Arakhin lesen
+
+In der lokalen PWA „Ben Yehoyada auf Arakhin“ öffnen. `Arakhin 6a`, `Arachin 6a` und `ערכין דף ו ע״א` führen zum selben Originalabschnitt. Für 2a und 2b zeigt der Leser ausdrücklich, dass die untersuchte Ausgabe dort keinen Kommentar enthält. Jeder Absatz verlinkt die genaue Originalzeile. Der Leser ist auch über `GET /v1/ben-yehoyada/Arakhin%206a` erreichbar.
+
 ## Lokal starten
 
 Python 3.12, Node.js 24 und npm. Beispiele für eine POSIX-Shell, im Repository-Stamm.

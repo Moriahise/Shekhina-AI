@@ -43,7 +43,7 @@ class GatewayTests(unittest.IsolatedAsyncioTestCase):
         for path in ("/v1/sources", "/v1/dafyomi/today", "/v1/health"):
             self.assertEqual((await self.client.post(path)).status_code, 405)
         info = (await self.client.get("/v1/sources")).json()
-        self.assertEqual(len(info), 3)
+        self.assertEqual(len(info), 4)
         for source in info:
             self.assertEqual(source["commit"], PINS[source["repository"]])
             self.assertRegex(source["sha256"], "^[0-9a-f]{64}$")

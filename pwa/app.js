@@ -30,3 +30,46 @@ form.addEventListener('submit', async event => {
   finally { form.querySelector('button').disabled = false; }
 });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+
+const commentaryForm = document.getElementById('by-form');
+commentaryForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = commentaryForm.querySelector('button');
+  const status = document.getElementById('by-status');
+  const passages = document.getElementById('by-passages');
+  const source = document.getElementById('by-original');
+  button.disabled = true;
+  source.hidden = true;
+  source.removeAttribute('href');
+  passages.replaceChildren();
+  status.textContent = 'Fundstelle wird geprüft …';
+  try {
+    const ref = document.getElementById('by-ref').value.trim();
+    const response = await fetch('/v1/ben-yehoyada/' + encodeURIComponent(ref));
+    if (!response.ok) {
+      const errors = {404:'Diese Stelle liegt außerhalb der erfassten Ausgabe.',
+        422:'Bitte Traktat, Daf und Amud eingeben, etwa „Arakhin 6a“ oder „ערכין ו ע״א“.'};
+      throw Error(errors[response.status] || 'Die Quelle ist gerade nicht erreichbar.');
+    }
+    const result = await response.json();
+    status.textContent = result.status === 'present' ? result.ref + ' · ' + result.edition :
+      result.ref + ' · In dieser Ausgabe ist für diesen Amud kein Kommentar überliefert.';
+    for (const passage of result.passages) {
+      const paragraph = document.createElement('p');
+      paragraph.lang = 'he';
+      paragraph.dir = 'rtl';
+      paragraph.style.whiteSpace = 'pre-line';
+      paragraph.textContent = passage.display_text;
+      const locator = document.createElement('a');
+      locator.href = passage.source_url;
+      locator.textContent = 'Original · Zeile ' + passage.line;
+      passages.append(paragraph, locator);
+    }
+    source.href = result.source_url;
+    source.hidden = false;
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});

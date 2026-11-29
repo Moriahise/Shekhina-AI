@@ -13,3 +13,10 @@
 | Physische Brille | Konto, Firmware, Start, Bedienung, deutsche Spracherkennung, HTTPS, hörbare Ausgabe, RTL und Umbruch. | Ausstehend. Webvorschau, synthetische Transkripte und ein HTTP-Test auf Loopback sind getrennte Nachweise. |
 
 Der aktuelle GitHub-Prüfstatus gehört zum jeweiligen Commit und steht unter [Actions](https://github.com/Moriahise/Shekhina-AI/actions). Die Prüfungen benötigen keine Zugangsdaten zu den Quellprojekten.
+
+## 29.11.2026 · Arakhin-Leser
+
+- 20 Python- und 5 JavaScript-Tests lokal bestanden. Die neuen Fälle prüfen die exakten Bytebereiche und Hashes aller 54 Abschnitte, vollständige Originalzeilen, CRLF, Dateiende, fehlerhafte Überschriften, leere Amudim und die Aliasauflösung in lateinischer und hebräischer Schrift.
+- 15 tatsächlich belegte Amudim einzeln über die Sefaria-v3-Schnittstelle mit expliziter hebräischer Editionsauswahl abgeglichen. Alle 54 Zeichenfolgen einschließlich HTML-Markierung und Niqqud stimmen exakt überein. Für jede dieser Antworten lautete die Lizenzangabe der Edition „Public Domain“. Der Wiederholungstest steht im Runbook.
+- PWA im Browser über den lokalen Server mit 6a, 2b, 33a und einer Referenz ohne Amud geprüft. Treffer, leere Seite, fehlender Bereich und unvollständige Eingabe erzeugen jeweils den vorgesehenen Zustand. Beim Wechsel auf einen Fehler verschwinden alte Quelle und alter Text.
+- Der authentifizierte Daf-Pilot wurde außerdem über eine lokale TLS-Verbindung mit geprüfter Testzertifikatskette ausgeführt. Ohne Code HTTP 401, mit Code korrekte Referenz und über HTTPS geladene Audiodatei mit identischem SHA-256. Die Prüfung betrifft den lokalen Transport.
