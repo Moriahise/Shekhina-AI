@@ -40,3 +40,5 @@ Die physische Brille erreichte mit der Bügelsteuerung „Sprechen“. Nach der 
 ### Sprachabruf auf der physischen Brille
 
 Am 29.11.2026 bestätigte der Nutzer nach dem Gateway-Update den Sprachbefehl „Heute lernen“. Die Brille zeigte als Tages-Daf **Arakhin 12** an und spielte die separate hebräische Aufnahme **אוֹהֵב (ohév)** hörbar ab.
+
+Der Nutzer bestätigte auch die hebräische Referenz unter der Tages-Daf-Antwort. Beim gesprochenen „Beginne Daf Yomi“ meldete die Brille weiterhin „Befehl nicht erkannt“. Der erkannte Wortlaut dieses Versuchs ist unbekannt. Der aktualisierte Agent nennt „Heute lernen“ als Sprachbefehl und zeigt bei HTTP 422 das erkannte Transkript auf der Brille an. Die neue Anzeige wurde lokal getestet.

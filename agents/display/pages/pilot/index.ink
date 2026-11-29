@@ -104,14 +104,19 @@ export default {
       recognition.lang = 'de-DE';
       recognition.interimResults = false;
       this.recognition = recognition;
-      this.setData({ busy: true, reference: '', status: 'Sprich: Beginne Daf Yomi.' });
+      this.setData({ busy: true, reference: '', status: 'Sprich: Heute lernen.' });
       recognition.onresult = event => {
         if (!active() || !this.recognition) return;
         const result = event.results[event.resultIndex || 0];
         if (!result.isFinal) return;
         this.recognition = null;
         recognition.stop();
-        this.ask(result[0].transcript, generation);
+        const spoken = (result[0].transcript || '').trim();
+        if (!spoken) {
+          this.setData({busy: false, status: 'Keine Sprache erkannt.'});
+          return;
+        }
+        this.ask(spoken, generation);
       };
       recognition.onend = () => {
         if (active() && this.recognition === recognition) {
@@ -141,7 +146,8 @@ export default {
       if (generation !== this.generation) return;
       if (!response.ok) {
         const messages = { 401: 'Sitzung abgelaufen. Erneut koppeln.', 404: 'Kein Lernblatt.', 422: 'Befehl nicht erkannt.' };
-        this.setData({ busy: false, status: messages[response.status] || 'Gateway nicht verfügbar.' });
+        this.setData({ busy: false, status: messages[response.status] || 'Gateway nicht verfügbar.',
+          reference: response.status === 422 ? 'Gehört: ' + question : '' });
         return;
       }
       const reply = await response.json();

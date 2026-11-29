@@ -91,6 +91,7 @@ test('Final German transcript is scoped and returned Hebrew audio uses the fixed
   screen.listen();
   const recognition = screen.recognition;
   assert.equal(recognition.lang, 'de-DE');
+  assert.equal(screen.data.status, 'Sprich: Heute lernen.');
   recognition.onresult({resultIndex:0, results:[{isFinal:true, 0:{transcript:'Beginne Daf Yomi'}}]});
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(sent.url, 'https://example.test/v1/ask');
@@ -128,4 +129,22 @@ test('Temple-only pairing, pending approval, audio, stop and speech', async () =
   assert.equal(screen.src, '/assets/ohev.ogg');
   screen.onHide();
   assert.equal(screen.token, '');
+});
+
+test('Show the rejected transcript on the glasses and clear it on retry', async () => {
+  const screen = pilot({gatewayOrigin:'https://example.test',
+    SpeechRecognition: class { start() {} stop() {} },
+    fetch:async () => ({ok:false, status:422})
+  });
+  screen.token = 'fixture';
+  screen.listen();
+  screen.recognition.onresult({results:[{isFinal:true, 0:{transcript:'Ein unbekannter Satz.'}}]});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(screen.data.status, 'Befehl nicht erkannt.');
+  assert.equal(screen.data.reference, 'Gehört: Ein unbekannter Satz.');
+  screen.listen();
+  assert.equal(screen.data.reference, '');
+  screen.recognition.onresult({results:[{isFinal:true, 0:{transcript:'  '}}]});
+  assert.equal(screen.data.status, 'Keine Sprache erkannt.');
+  assert.equal(screen.data.busy, false);
 });
