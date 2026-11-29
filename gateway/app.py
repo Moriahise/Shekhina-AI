@@ -8,10 +8,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from .ben_yehoyada import add_commentary
+from .ben_yehoyada import WORKS, add_commentary
 from .pilot import add_pilot
 
-from .sources import ARAKHIN_PATH, ARAKHIN_SHA256, BEN, PINS, PUBLIC_DAF
+from .sources import BEN, PINS, PUBLIC_DAF
 
 
 class Label(BaseModel):
@@ -59,7 +59,8 @@ def create_app(snapshot, today=jerusalem_day, session=None):
 
     @app.get("/v1/sources", response_model=list[Source])
     def sources():
-        return [*evidence, Source(repository=BEN, commit=PINS[BEN], path=ARAKHIN_PATH, sha256=ARAKHIN_SHA256)]
+        return evidence + [Source(repository=BEN, commit=PINS[BEN], path=work.path, sha256=work.digest)
+                           for work in WORKS]
 
     @app.get("/v1/dafyomi/today", response_model=Daf, responses={404: {"description": "Day outside snapshot"}})
     def daf(on: date | None = None):

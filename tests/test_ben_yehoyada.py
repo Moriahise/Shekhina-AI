@@ -73,3 +73,24 @@ class CommentaryAPITests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(len(data['passages']), total)
                         self.assertEqual(data['license'], 'Public Domain')
                         self.assertEqual(data['file_sha256'], ARAKHIN_SHA256)
+
+    async def test_bekhorot_provenance_and_aliases(self):
+        from gateway.ben_yehoyada import BEKHOROT
+        raw = BEKHOROT.asset.read_bytes()
+        parsed = parse_export(raw, BEKHOROT)
+        self.assertEqual(sum(len(rows) for _, rows in parsed.values()), 31)
+        self.assertEqual(sum(bool(rows) for _, rows in parsed.values()), 17)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+            for ref, canonical in (("Bekhorot 4a", "4a"), ("Bechoros.5b", "5b"), ('בכורות נח ע״א', "58a"),
+                                   ("Bekhorot 2a", "2a")):
+                response = await client.get("/v1/ben-yehoyada/" + ref)
+                self.assertEqual(response.status_code, 200, ref)
+                data = response.json()
+                self.assertEqual(data["ref"], "Bekhorot " + canonical)
+                self.assertEqual(data["file_sha256"], sha256(raw).hexdigest())
+                self.assertEqual(data["status"], "empty_in_edition" if canonical == "2a" else "present")
+                for passage in data["passages"]:
+                    self.assertIn("Bekhorot", passage["source_url"])
+                    self.assertTrue(passage["id"].startswith("ben-yehoyada.bekhorot."))
+                    self.assertEqual(raw[passage["byte_start"]:passage["byte_end"]].decode(), passage["original_text"])
+            self.assertEqual((await client.get("/v1/ben-yehoyada/Bekhorot 58b")).status_code, 404)

@@ -29,3 +29,7 @@ Am 28.11.2026 lieferten die Plattform-Startseite sowie die beiden Arakhin-11-Sei
 Die hebräische Senlake-Ausgabe 2019 nach Jerusalem 1897 von Rabbi Yosef Chaim of Baghdad ist der erste Volltextadapter. Quellcommit `725300acffb0f17c0eaae9633565964fba2c9c64`, Originaldatei 84.130 Byte, SHA-256 `7a371c5bbcf8d7e3f5a0dda3a15295f9098596f72ae02a3c761ac5f8303c70ec`. Sefarias Versionsmetadaten nennen exakt denselben Editionstitel und „Public Domain“. Alle 54 belegten Abschnitte sind gegen diese Version verifiziert. Die Marker 1a und 1b sind leere Anfangsplätze im Export. Die API erschließt die tatsächlich markierten Seiten von 2a bis 32b. Über einen möglichen Kommentar außerhalb dieses Exports trifft sie keine Aussage.
 
 [Versionsmetadaten](https://www.sefaria.org/api/texts/versions/Ben_Yehoyada_on_Arakhin) · [Sefaria-Referenz 6a](https://www.sefaria.org/Ben_Yehoyada_on_Arakhin.6a) · [Format der Versionsauswahl](https://developers.sefaria.org/reference/get-v3-texts)
+
+## Bekhorot
+
+Geprüft wurde die [Senlake-Datei im Quellrepository](https://github.com/Moriahise/Ben-Jehojada/blob/725300acffb0f17c0eaae9633565964fba2c9c64/Ben%20Yehoyada%20on%20Bekhorot%20-%20he%20-%20Senlake%20edition%202019%20based%20on%20Ben%20Yehoyada%2C%20Jerusalem%2C%201897.txt). SHA-256 `bd103729ab1ede2fda2b4177a7da1e902a12a5acdc1ac995f010cde3c94fe10f`. 17 belegte Amudim mit 31 Passagen wurden mit der hebräischen [Sefaria-Ausgabe](https://www.sefaria.org/Ben_Yehoyada_on_Bekhorot) abgeglichen. Die API wies diese Edition für alle belegten Stellen als Public Domain aus.

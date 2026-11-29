@@ -2,6 +2,7 @@
 
 **Phase 1 ist implementiert und lokal geprüft. Der gesprochene Abruf des Tages-Daf ist auf der persönlichen Rokid-Brille bestätigt.**
 
+- **Bekhorot:** Der lokale PC-Leser enthält die 31 belegten Kommentarabschnitte des geprüften Senlake-Exports. Manueller Einstieg über **Bekhorot 4a**.
 - **Tages-Daf am PC:** Im Arakhin-Leser lässt sich der heutige Daf direkt öffnen. Nach einer datierten Pilotantwort ist der Kommentar über den beantworteten Daf erreichbar. Die Amud-Auswahl verwendet die Referenzen des Kalenders.
 - **Beit Din Gadol:** Der Leser unter `/beit-din.html` zeigt zur exakten Fragenkennung Titel, Quellenkennung, Prüfstatus und Quellenlinks. Die portable HTML-Fassung enthält nur die geprüften Metadaten des festgelegten Quellenstands.
 - **Gerätetest, Kandidat vom 29.11.2026:** Nach der Kopplung über den PC rief der Nutzer auf der Brille mit „Heute lernen“ den Tages-Daf Arakhin 12 ab. Die hebräische Audioprobe אוֹהֵב war hörbar.

@@ -1,4 +1,5 @@
-"""Exact, read-only access to the verified Hebrew Arakhin edition."""
+"""Exact, read-only access to the verified Hebrew Senlake texts."""
+from dataclasses import dataclass
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
@@ -9,14 +10,34 @@ from urllib.parse import quote
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from .sources import ARAKHIN_EDITION, ARAKHIN_PATH, ARAKHIN_SHA256, BEN, PINS
+from .sources import (ARAKHIN_PATH, ARAKHIN_SHA256, BEKHOROT_PATH, BEKHOROT_SHA256,
+                      BEN, PINS, SENLAKE_EDITION)
 
-ASSET = Path(__file__).with_name("data") / "arakhin-senlake.txt"
-SOURCE_URL = f"https://github.com/Moriahise/{BEN}/blob/{PINS[BEN]}/{quote(ARAKHIN_PATH)}"
-LICENSE_URL = "https://www.sefaria.org/api/texts/versions/Ben_Yehoyada_on_Arakhin"
+
+@dataclass(frozen=True)
+class Work:
+    name: str
+    hebrew: str
+    latin_pattern: str
+    path: str
+    digest: str
+
+    @property
+    def asset(self):
+        return Path(__file__).with_name("data") / f"{self.name.lower()}-senlake.txt"
+
+    @property
+    def source_url(self):
+        return f"https://github.com/Moriahise/{BEN}/blob/{PINS[BEN]}/{quote(self.path)}"
+
+
+ARAKHIN = Work("Arakhin", "ערכין", "Ara(?:kh|ch)in", ARAKHIN_PATH, ARAKHIN_SHA256)
+BEKHOROT = Work("Bekhorot", "בכורות", "Be(?:kh|ch)oro[ts]", BEKHOROT_PATH, BEKHOROT_SHA256)
+WORKS = (ARAKHIN, BEKHOROT)
+ASSET = ARAKHIN.asset
 FOLIO = re.compile(r"Daf ([1-9][0-9]*)([ab])")
 # Canonical Hebrew numerals in the scope of this tractate, including 15/16.
-HE_NUMBERS = "א ב ג ד ה ו ז ח ט י יא יב יג יד טו טז יז יח יט כ כא כב כג כד כה כו כז כח כט ל לא לב".split()
+HE_NUMBERS = "א ב ג ד ה ו ז ח ט י יא יב יג יד טו טז יז יח יט כ כא כב כג כד כה כו כז כח כט ל לא לב לג לד לה לו לז לח לט מ מא מב מג מד מה מו מז מח מט נ נא נב נג נד נה נו נז נח נט ס סא".split()
 
 
 class Passage(BaseModel):
@@ -57,10 +78,11 @@ class PlainText(HTMLParser):
         self.parts.append(data)
 
 
-def parse_export(raw):
+def parse_export(raw, work=ARAKHIN):
     headers = raw.decode("utf-8-sig").splitlines()[:3]
-    if headers != ["Ben Yehoyada on Arakhin", "בן יהוידע על ערכין", ARAKHIN_EDITION]:
+    if headers != [f"Ben Yehoyada on {work.name}", f"בן יהוידע על {work.hebrew}", SENLAKE_EDITION]:
         raise ValueError("Unexpected work or edition")
+    source_url = work.source_url
     sections = {}
     current = None
     previous = (0, "")
@@ -85,21 +107,21 @@ def parse_export(raw):
             parser.feed(text)
             parser.close()
             passages = sections[current][1]
-            passages.append(Passage(id=f"ben-yehoyada.arakhin.{current}.{len(passages)+1}",
+            passages.append(Passage(id=f"ben-yehoyada.{work.name.lower()}.{current}.{len(passages)+1}",
                                     line=number, byte_start=start, byte_end=start+len(content),
-                                    sha256=sha256(content).hexdigest(), source_url=f"{SOURCE_URL}#L{number}",
+                                    sha256=sha256(content).hexdigest(), source_url=f"{source_url}#L{number}",
                                     original_text=text, display_text="".join(parser.parts)))
     if not sections:
         raise ValueError("Missing folio markers")
     return sections
 
 
-def normalize_ref(value):
+def normalize_ref(value, work=ARAKHIN):
     value = " ".join(value.strip().split())
-    latin = re.fullmatch(r"Ara(?:kh|ch)in[.\s]*([1-9][0-9]{0,2})([ab])", value, re.I | re.ASCII)
+    latin = re.fullmatch(work.latin_pattern + r"[.\s]*([1-9][0-9]{0,2})([ab])", value, re.I | re.ASCII)
     if latin:
         return latin[1] + latin[2].lower()
-    hebrew = re.fullmatch(r"ערכין (?:דף )?([א-ת׳״'\"0-9]+) ע[״\"]?([אב])", value)
+    hebrew = re.fullmatch(work.hebrew + r" (?:דף )?([א-ת׳״'\"0-9]+) ע[״\"]?([אב])", value)
     if hebrew:
         token = re.sub("[׳״'\"]", "", hebrew[1])
         if token in HE_NUMBERS:
@@ -110,22 +132,28 @@ def normalize_ref(value):
 
 
 def add_commentary(app: FastAPI):
-    raw = ASSET.read_bytes()
-    if sha256(raw).hexdigest() != ARAKHIN_SHA256:
-        raise ValueError("Arakhin source differs from reviewed edition")
-    sections = parse_export(raw)
+    editions = {}
+    for work in WORKS:
+        raw = work.asset.read_bytes()
+        if sha256(raw).hexdigest() != work.digest:
+            raise ValueError(f"{work.name} source differs from reviewed edition")
+        editions[work] = parse_export(raw, work)
 
     @app.get("/v1/ben-yehoyada/{ref}", response_model=Commentary,
              responses={404: {"description": "Reference outside the available edition"},
                         422: {"description": "Expected a tractate and an explicit amud"}})
     def commentary(ref: str):
-        folio = normalize_ref(ref)
-        if folio is None:
-            raise HTTPException(422, "expected_arakhin_daf_and_amud")
+        for work, sections in editions.items():
+            folio = normalize_ref(ref, work)
+            if folio:
+                break
+        else:
+            raise HTTPException(422, "expected_tractate_daf_and_amud")
         if folio in ("1a", "1b") or folio not in sections:
             raise HTTPException(404, "reference_outside_edition")
         line, passages = sections[folio]
-        return Commentary(ref="Arakhin "+folio, status="present" if passages else "empty_in_edition",
-                          edition=ARAKHIN_EDITION, language="he", revision=PINS[BEN],
-                          file_sha256=ARAKHIN_SHA256, license="Public Domain", license_source=LICENSE_URL,
-                          source_url=f"{SOURCE_URL}#L{line}", passages=passages)
+        return Commentary(ref=f"{work.name} {folio}", status="present" if passages else "empty_in_edition",
+                          edition=SENLAKE_EDITION, language="he", revision=PINS[BEN],
+                          file_sha256=work.digest, license="Public Domain",
+                          license_source=f"https://www.sefaria.org/api/texts/versions/Ben_Yehoyada_on_{work.name}",
+                          source_url=f"{work.source_url}#L{line}", passages=passages)

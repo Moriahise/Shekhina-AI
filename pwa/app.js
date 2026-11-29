@@ -65,7 +65,7 @@ async function showDaf(on) {
       ? 'Dieses Datum liegt außerhalb des verfügbaren Kalenders.' : 'Kalender nicht erreichbar.');
     const day = await response.json();
     if (request !== readerRequest) return;
-    const refs = day.references.filter(ref => /^Arakhin [0-9]+[ab]$/.test(ref));
+    const refs = day.references.filter(ref => /^(?:Arakhin|Bekhorot) [0-9]+[ab]$/.test(ref));
     dayLabel.textContent = day.label.en + (refs.length ? ' · Amud wählen' : ' · Für diesen Daf ist kein Kommentarband eingebunden.');
     for (const ref of refs) {
       const side = document.createElement('button');
@@ -98,7 +98,7 @@ commentaryForm.addEventListener('submit', async event => {
     const response = await fetch('/v1/ben-yehoyada/' + encodeURIComponent(ref));
     if (!response.ok) {
       const errors = {404:'Diese Stelle liegt außerhalb der erfassten Ausgabe.',
-        422:'Bitte Traktat, Daf und Amud eingeben, etwa „Arakhin 6a“ oder „ערכין ו ע״א“.'};
+        422:'Bitte Traktat, Daf und Amud eingeben, etwa „Arakhin 6a“ oder „Bekhorot 4a“.'};
       throw Error(errors[response.status] || 'Die Quelle ist gerade nicht erreichbar.');
     }
     const result = await response.json();

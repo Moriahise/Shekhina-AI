@@ -66,3 +66,9 @@ Der Nutzer bestätigte beim Beit-Din-Gadol-Test den Status „Prüfung ausstehen
 Im Chromium-Test mit lokalem Gateway und festem Kalenderdatum 29.11.2026 funktionierte der öffentliche Abruf über „Zum heutigen Daf“ ohne Testcode. Arakhin 12a und 12b führten zur Editionsmeldung für einen leeren Amud. Aus der authentifizierten Antwort für den 28.11. führten die beiden Schaltflächen zu drei bzw. vier Abschnitten auf 11a bzw. 11b. Beim Wechsel zu Meilah 7 verschwanden die vorherigen Texte und Verweise. Die manuelle Suche nach Arakhin 6a war weiterhin möglich.
 
 Am PC bestätigte der Nutzer den leeren Amud 12b, die drei Abschnitte zu Arakhin 11a, die vier zu 11b und das Ausblenden der vorherigen Abschnitte beim Wechsel zu Meilah 7. Der gepinnte Ben-Jehojada-Baum enthält zwei hebräische Meilah-Dateien mit dem Grundtext des Traktats. Ein als Ben Yehoyada auf Meilah ausgewiesener Senlake-Export wurde dort nicht gefunden. Der öffentliche Lernblattlink zu Meilah 7 führt zum Shiur „Meilah 7 — A stolen answer“.
+
+Der Nutzer bestätigte beide Gemara-Links vom Meilah-7-Quellenblatt zu Sefaria und anschließend den Beginn von Ben Yehoyada zu Bekhorot 4a auf Sefaria.
+
+## Bekhorot im PC-Leser
+
+Der Originalexport ist 57.412 Byte groß. Alle 31 Abschnitte auf 17 Amudim stimmten beim Abruf der exakten Senlake-Ausgabe über Sefarias Text-API mit dem Export überein, einschließlich Auszeichnung und Vokalisation. Sämtliche geprüften Versionsantworten nannten die Lizenz Public Domain. Die erste belegte Stelle ist 4a, der letzte Marker 58a. Ein nicht enthaltener Amud ergibt HTTP 404. Leere vorhandene Amudim ab 2a erhalten den Status empty_in_edition. Die Originaldateien beider Werke wurden byteweise mit ihrem Git-Objekt verglichen.
