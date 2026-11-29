@@ -17,12 +17,15 @@ input { box-sizing:border-box;width:100%; } button { cursor:pointer; } output { 
 <label for="question">Deutscher Testbefehl</label><input id="question" value="Beginne Daf Yomi" maxlength="160" required>
 <button>Antwort abrufen</button></form><output aria-live="polite"></output>
 <p id="ref" lang="he" dir="rtl"></p><a id="source" hidden>Zum Lernblatt</a>
+<button id="answer-commentary" type="button" hidden>Ben Yehoyada zu diesem Daf</button>
 <label for="probe">Hebräische Audioprobe · אוֹהֵב</label><audio id="probe" controls preload="none" src="/audio/ohev.ogg"></audio>
 <section aria-labelledby="pair-title"><h2 id="pair-title">Brille koppeln</h2>
 <form id="pair-form"><label for="pair-code">Sechs Ziffern von deiner Brille</label>
 <input id="pair-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
 <button>Brille freigeben</button></form><output id="pair-status" aria-live="polite"></output></section>
 <section aria-labelledby="by-title"><h2 id="by-title">Ben Yehoyada auf Arakhin</h2>
+<button id="by-today" type="button">Zum heutigen Daf</button>
+<p id="by-day" aria-live="polite"></p><div id="by-sides"></div>
 <form id="by-form"><label for="by-ref">Daf und Amud</label>
 <input id="by-ref" value="Arakhin 6a" maxlength="80" required>
 <button>Kommentar öffnen</button></form>

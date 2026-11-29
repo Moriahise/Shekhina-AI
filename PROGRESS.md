@@ -2,6 +2,7 @@
 
 **Phase 1 ist implementiert und lokal geprüft. Der gesprochene Abruf des Tages-Daf ist auf der persönlichen Rokid-Brille bestätigt.**
 
+- **Tages-Daf am PC:** Im Arakhin-Leser lässt sich der heutige Daf direkt öffnen. Nach einer datierten Pilotantwort ist der Kommentar über den beantworteten Daf erreichbar. Die Amud-Auswahl verwendet die Referenzen des Kalenders.
 - **Beit Din Gadol:** Der Leser unter `/beit-din.html` zeigt zur exakten Fragenkennung Titel, Quellenkennung, Prüfstatus und Quellenlinks. Die portable HTML-Fassung enthält nur die geprüften Metadaten des festgelegten Quellenstands.
 - **Gerätetest, Kandidat vom 29.11.2026:** Nach der Kopplung über den PC rief der Nutzer auf der Brille mit „Heute lernen“ den Tages-Daf Arakhin 12 ab. Die hebräische Audioprobe אוֹהֵב war hörbar.
 - **Spracherkennung zurückgestellt (29.11.2026).** Der Nutzer ist mit dem Pilotstand vorerst zufrieden. „Heute lernen“ ist auf der Brille bestätigt. „Beginne Daf Yomi“ gelingt gelegentlich. Bei erneuten Problemen den Wortlaut unter „Gehört“ als Testfall aufnehmen und die Erkennung gezielt ausbauen. Der Gerätetest von Sprachupdate 04 ist offen.

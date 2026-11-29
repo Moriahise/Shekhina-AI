@@ -58,3 +58,9 @@ Der Nutzer bestätigte im lokalen Arakhin-Leser den Quellenlink zu 6a und die Me
 63.051 eindeutige Kennungen wurden am festgelegten Commit mit allen 239 Datendateien abgeglichen. Jede Indexzuordnung stimmte mit genau einem Datensatz überein. Die portable Ausgabe enthält Titel, Herkunft, Kennung, Prüfmerkmal, Chunknummer und Original-URL. Aus einem fehlenden oder negativen Prüfmerkmal wird keine inhaltliche Freigabe abgeleitet.
 
 Der Browsertest des Online-Lesers verwendete lokal bereitgestellte Originaldateien. Die Beispielkennung aus Chunk 1 zeigte den hebräischen Titel, das Prüfmerkmal und beide Quellenlinks. Bei unbekannter Kennung verschwand der vorherige Treffer. Für die portable HTML-Datei wurde der Netzwerkzugriff deaktiviert und je eine Kennung aus dem ersten und letzten Chunk geprüft.
+
+Der Nutzer bestätigte beim Beit-Din-Gadol-Test den Status „Prüfung ausstehend“ und den Aufruf der hebräischen Frage zu Hadassim auf din.org.il.
+
+## Vom Tages-Daf zum Amud
+
+Im Chromium-Test mit lokalem Gateway und festem Kalenderdatum 29.11.2026 funktionierte der öffentliche Abruf über „Zum heutigen Daf“ ohne Testcode. Arakhin 12a und 12b führten zur Editionsmeldung für einen leeren Amud. Aus der authentifizierten Antwort für den 28.11. führten die beiden Schaltflächen zu drei bzw. vier Abschnitten auf 11a bzw. 11b. Beim Wechsel zu Meilah 7 verschwanden die vorherigen Texte und Verweise. Die manuelle Suche nach Arakhin 6a war weiterhin möglich.
