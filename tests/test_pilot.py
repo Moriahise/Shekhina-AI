@@ -49,7 +49,9 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
         expected = await ask("Heute lernen")
         self.assertEqual(expected.status_code, 200)
         self.assertIn("Arakhin 12", expected.json()["answer"])
-        for phrase in ("Beginne da Filme.", "Beginne da filme (jömli)", "Beginne da filme jömli"):
+        for phrase in ("Beginne da Filme.", "Beginne da filme (jömli)", "Beginne da filme jömli",
+                       "Beginne darf jomi", "Beginne das Film", "Beginne das Jummy",
+                       "Beginne Gafjomi", "Beginne darf yummy"):
             response = await ask(phrase)
             self.assertEqual(response.status_code, 200, phrase)
             self.assertEqual(response.json(), expected.json())
@@ -61,7 +63,8 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.json(), expected.json())
         for phrase in ("Filme", "Beginne da", "Beginne da Filme zu zeigen",
                        "Beginne mit Filmen", "Beginne Daf nicht", "Spiele einen Film",
-                       "Jummy ist ein Name", "Beginne DAF 99 jo mi"):
+                       "Jummy ist ein Name", "Beginne DAF 99 jo mi", "Beginne das Filmprojekt",
+                       "Beginne das Filmen", "das Film", "Darf ich den Film sehen?"):
             self.assertEqual((await ask(phrase)).status_code, 422, phrase)
 
     async def test_auth_required_and_expires(self):

@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 # Compare the whole dictated study name after joining syllables. German ASR
 # varies the leading consonant, vowel, doubled m and final i/y in "Yomi".
-DAF_YOMI_SOUND = re.compile(r"(?:daf?)?(?:f?[jy][oöu]m{1,2}l?[iy]|filmi)")
+DAF_YOMI_SOUND = re.compile(r"(?:da|daf|darf|das|gaf)?(?:f?[jy][oöu]m{1,2}l?[iy]|filmi)")
 
 
 def is_daily_daf_request(question):
@@ -22,7 +22,7 @@ def is_daily_daf_request(question):
         return True
 
     compact = "".join(words)
-    if compact in {"beginnedafilme", "beginnedafilmejömli"}:
+    if compact in {"beginnedafilme", "beginnedafilmejömli", "beginnedasfilm"}:
         return True
     name = compact.removeprefix("beginne")
     return DAF_YOMI_SOUND.fullmatch(name) is not None
