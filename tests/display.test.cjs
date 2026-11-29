@@ -3,13 +3,13 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-function page() {
+function page(globals = {}) {
   const directory = 'agents/display/';
   const config = JSON.parse(fs.readFileSync(directory + 'app.json', 'utf8'));
   assert.deepEqual(config.permissions, ['INTERNET','RECORD_AUDIO']);
   const ink = fs.readFileSync(directory + config.pages[0] + '.ink', 'utf8');
   const script = ink.match(/<script setup>([\s\S]+?)<\/script>/)[1];
-  const options = vm.runInNewContext(script.replace('export default', 'const page =') + '\npage');
+  const options = vm.runInNewContext(script.replace('export default', 'const page =') + '\npage', globals);
   options.setData = function (patch) { Object.assign(this.data, patch); };
   return options;
 }
@@ -17,11 +17,33 @@ function page() {
 test('One Enter per card, including vowels, mixed direction and wraparound', () => {
   const screen = page();
   const samples = ['Die Anzeige ist bereit.', 'The display is ready.', 'שָׁלוֹם עוֹלָם',
-    'תָּא שְׁמַע', 'ברכות 2a · Berakhot', 'Die Anzeige ist bereit.'];
+    'תָּא שְׁמַע', 'ברכות 2a · Berakhot', 'אוֹהֵב', 'Die Anzeige ist bereit.'];
   for (const sample of samples) {
     assert.equal([screen.data.sample, screen.data.tail].filter(Boolean).join(' '), sample);
     screen.onKeyUp({ code: 'Enter' });
   }
+});
+
+test('A click after the mixed card starts the bundled audio and leaving ignores late events', () => {
+  let player;
+  const screen = page({AudioPlayer: class {
+    constructor() { player = this; }
+    onPlay(fn) { this.playing = fn; }
+    onEnded(fn) { this.ended = fn; }
+    onError(fn) { this.failed = fn; }
+    destroy() { this.destroyed = true; }
+  }});
+  for (let i = 0; i < 5; i++) screen.onKeyUp({code: 'Enter'});
+  assert.equal(player.src, '/assets/ohev.ogg');
+  assert.equal(player.autoplay, true);
+  player.playing();
+  assert.equal(screen.data.audioStatus, 'Wiedergabe läuft');
+  player.ended();
+  assert.equal(screen.data.audioStatus, 'Wiedergabe beendet');
+  assert.equal(player.destroyed, true);
+  screen.onKeyUp({code: 'Enter'});
+  player.failed();
+  assert.equal(screen.data.audioStatus, '');
 });
 
 test('Other key releases leave the active card in place', () => {
