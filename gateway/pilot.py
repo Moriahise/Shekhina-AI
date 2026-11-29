@@ -1,6 +1,8 @@
 """One scoped, short-lived device session for the local feasibility test."""
 from datetime import date
+import re
 import secrets
+import unicodedata
 from time import monotonic
 from typing import Literal
 
@@ -9,16 +11,21 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 
-# Spoken forms for the single supported study action.
-DAF_COMMANDS = {
-    "heute lernen",
-    "beginne daf yomi",
-    "beginne daf jomi",
-    # German dictation on the glasses can render the study name this way.
-    "beginne da filme",
-    "beginne da filme jömli",
-    "beginne da filme (jömli)",
-}
+# Compare the whole dictated study name after joining syllables. German ASR
+# varies the leading consonant, vowel, doubled m and final i/y in "Yomi".
+DAF_YOMI_SOUND = re.compile(r"(?:daf?)?(?:f?[jy][oöu]m{1,2}l?[iy]|filmi)")
+
+
+def is_daily_daf_request(question):
+    words = re.findall(r"[^\W_]+", unicodedata.normalize("NFC", question.casefold()))
+    if words == ["heute", "lernen"]:
+        return True
+
+    compact = "".join(words)
+    if compact in {"beginnedafilme", "beginnedafilmejömli"}:
+        return True
+    name = compact.removeprefix("beginne")
+    return DAF_YOMI_SOUND.fullmatch(name) is not None
 
 
 class PilotSession:
@@ -116,8 +123,7 @@ def add_pilot(app, lookup, session):
 
     @app.post("/v1/ask", response_model=Answer, dependencies=[Depends(authorize)])
     def ask(body: Question):
-        command = " ".join(body.question.casefold().strip().rstrip(".?!").split())
-        if command not in DAF_COMMANDS:
+        if not is_daily_daf_request(body.question):
             raise HTTPException(422, "unknown_pilot_command")
         day = lookup(body.on)
         if not day.study_url:

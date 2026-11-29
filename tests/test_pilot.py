@@ -53,7 +53,15 @@ class PilotTests(unittest.IsolatedAsyncioTestCase):
             response = await ask(phrase)
             self.assertEqual(response.status_code, 200, phrase)
             self.assertEqual(response.json(), expected.json())
-        for phrase in ("Filme", "Beginne da", "Beginne da Filme zu zeigen"):
+        for ending in ("Jummy", "jo mi", "filmi", "jömli", "fjomi"):
+            for prefix in ("Beginne Daf ", "Beginne da ", "Beginne ", "Daf ", ""):
+                phrase = prefix + ending
+                response = await ask(phrase)
+                self.assertEqual(response.status_code, 200, phrase)
+                self.assertEqual(response.json(), expected.json())
+        for phrase in ("Filme", "Beginne da", "Beginne da Filme zu zeigen",
+                       "Beginne mit Filmen", "Beginne Daf nicht", "Spiele einen Film",
+                       "Jummy ist ein Name", "Beginne DAF 99 jo mi"):
             self.assertEqual((await ask(phrase)).status_code, 422, phrase)
 
     async def test_auth_required_and_expires(self):
